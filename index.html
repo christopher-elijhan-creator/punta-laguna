@@ -1938,6 +1938,248 @@
       }, 950);
     });
   </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'punta-laguna-yucatan';
+    const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+
+    if (rawConfig) {
+      const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      let cloudUser = null;
+      let cloudSettings = null;
+      let cloudLogo = null;
+      let cloudReservations = [];
+
+      const settingsRef = () => doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'global');
+      const reservationsCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'reservations');
+
+      async function initCloud() {
+        try {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            cloudUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            cloudUser = cred.user;
+          }
+        } catch (err) {
+          console.error('Error de autenticación:', err);
+          return;
+        }
+
+        if (!cloudUser) return;
+
+        // Escuchar ajustes y logo globales en tiempo real
+        onSnapshot(
+          settingsRef(),
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              cloudSettings = {
+                wa: data.wa || '529851142212',
+                tiktok: data.tiktok || '@punta.laguna.yucatan',
+                youtube: data.youtube || 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc',
+                pin: data.pin || '2026'
+              };
+              cloudLogo = data.logo || null;
+              window.applySettings?.();
+              window.applyLogos?.();
+            }
+          },
+          (err) => console.error('Error leyendo ajustes:', err)
+        );
+
+        // Escuchar reservaciones globales en tiempo real
+        onSnapshot(
+          reservationsCol(),
+          (snap) => {
+            const items = [];
+            snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            cloudReservations = items;
+            const panel = document.getElementById('admin-panel-view');
+            if (panel && !panel.classList.contains('hidden')) {
+              window.renderAdminData?.();
+            }
+          },
+          (err) => console.error('Error leyendo reservaciones:', err)
+        );
+      }
+
+      // Sobrescribir helpers para usar datos en la nube
+      window.getSettings = function () {
+        return cloudSettings || {
+          wa: '529851142212',
+          tiktok: '@punta.laguna.yucatan',
+          youtube: 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc',
+          pin: '2026'
+        };
+      };
+
+      window.applyLogos = function () {
+        const src = cloudLogo || 'logo.jpeg';
+        document.querySelectorAll('.js-user-logo').forEach((img) => {
+          img.src = src;
+          img.onerror = null;
+        });
+      };
+
+      window.renderAdminData = function () {
+        const totalEl = document.getElementById('kpi-total');
+        const guestsEl = document.getElementById('kpi-guests');
+        const tbody = document.getElementById('admin-reservations-tbody');
+        if (totalEl) totalEl.textContent = cloudReservations.length;
+        if (guestsEl) guestsEl.textContent = cloudReservations.reduce((sum, r) => sum + (Number(r.guests) || 0), 0);
+        if (!tbody) return;
+        if (!cloudReservations.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-emerald-900/60">Aún no hay reservaciones registradas.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = cloudReservations.map((r, i) => `
+          <tr>
+            <td class="p-3 font-medium">${r.name || ''}</td>
+            <td class="p-3">${r.pkg || ''}</td>
+            <td class="p-3">${r.date || ''}</td>
+            <td class="p-3">${r.guests || 1}</td>
+            <td class="p-3">
+              <select onchange="updateReservationStatus(${i}, this.value)" class="px-2 py-1 rounded border text-xs bg-white">
+                <option ${r.status === 'Confirmada' ? 'selected' : ''}>Confirmada</option>
+                <option ${r.status === 'Completada' ? 'selected' : ''}>Completada</option>
+                <option ${r.status === 'Cancelada' ? 'selected' : ''}>Cancelada</option>
+              </select>
+            </td>
+          </tr>
+        `).join('');
+      };
+
+      window.updateReservationStatus = async function (index, status) {
+        if (!cloudUser) return;
+        const item = cloudReservations[index];
+        if (!item || !item.id) return;
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reservations', item.id), { status });
+          window.showToast?.('Estado actualizado para todos.');
+        } catch (err) {
+          console.error(err);
+          window.showToast?.('No se pudo actualizar el estado.');
+        }
+      };
+
+      window.exportReservationsCSV = function () {
+        if (!cloudReservations.length) return window.showToast?.('No hay reservaciones para exportar.');
+        const csv = ['Nombre,Telefono,Paquete,Fecha,Personas,Estado']
+          .concat(cloudReservations.map((r) => `"${r.name || ''}","${r.phone || ''}","${r.pkg || ''}","${r.date || ''}",${r.guests || 1},"${r.status || ''}"`))
+          .join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = 'reservas-punta-laguna.csv';
+        a.click();
+      };
+
+      window.saveAdminSettings = async function (e) {
+        e.preventDefault();
+        if (!cloudUser) return;
+        const s = window.getSettings();
+        const wa = document.getElementById('set-wa').value.replace(/\D/g, '') || s.wa;
+        const tiktok = document.getElementById('set-tiktok').value.trim() || s.tiktok;
+        const youtube = document.getElementById('set-youtube').value.trim() || s.youtube;
+        const newPin = document.getElementById('set-pin').value.trim();
+        try {
+          await setDoc(settingsRef(), { wa, tiktok, youtube, pin: newPin || s.pin }, { merge: true });
+          window.showToast?.('Ajustes guardados globalmente para todos.');
+        } catch (err) {
+          console.error(err);
+          window.showToast?.('Error al guardar ajustes en la nube.');
+        }
+      };
+
+      window.handleAdminMediaUpload = function (event, type) {
+        const file = event.target.files?.[0];
+        if (!file || type !== 'logo' || !cloudUser) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = async () => {
+            const maxDim = 320;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+            try {
+              await setDoc(settingsRef(), { logo: dataUrl }, { merge: true });
+              window.showToast?.('Logo oficial actualizado para todos.');
+            } catch (err) {
+              console.error(err);
+              window.showToast?.('No se pudo guardar el logo en la nube.');
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.resetAdminMedia = async function () {
+        if (!cloudUser) return;
+        try {
+          await setDoc(settingsRef(), { logo: null }, { merge: true });
+          window.showToast?.('Logo predeterminado restaurado para todos.');
+        } catch (err) {
+          console.error(err);
+        }
+      };
+
+      window.submitBooking = async function (e) {
+        e.preventDefault();
+        const targetWa = document.getElementById('bk-wa-target')?.value || '529851142212';
+        const name = document.getElementById('bk-name').value.trim();
+        const phone = document.getElementById('bk-phone').value.trim();
+        const guests = Number(document.getElementById('bk-guests').value) || 1;
+        const date = document.getElementById('bk-date').value;
+        const pkgId = document.getElementById('bk-package').value;
+        const pkgObj = typeof packagesData !== 'undefined' ? packagesData.find((p) => p.id === pkgId) : null;
+        const pkgName = pkgObj ? pkgObj.name : pkgId;
+
+        if (cloudUser) {
+          try {
+            await addDoc(reservationsCol(), {
+              name,
+              phone,
+              pkg: pkgName,
+              date,
+              guests,
+              status: 'Confirmada',
+              createdAt: Date.now()
+            });
+          } catch (err) {
+            console.error('Error guardando reserva:', err);
+          }
+        }
+
+        const msg = encodeURIComponent(
+          `¡Hola José Guadalupe! Quiero reservar en Punta Laguna Yucatán:\n• Nombre: ${name}\n• Teléfono: ${phone}\n• Paquete: ${pkgName}\n• Fecha: ${date}\n• Personas: ${guests}`
+        );
+        window.closeBookingModal?.();
+        window.showToast?.('Abriendo WhatsApp...');
+        window.open(`https://wa.me/${targetWa}?text=${msg}`, '_blank', 'noopener');
+      };
+
+      initCloud();
+    }
+  </script>
   <script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
