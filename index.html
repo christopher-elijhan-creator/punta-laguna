@@ -202,7 +202,7 @@
   <!-- ===== SPLASH SCREEN ===== -->
   <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-jungle-900 via-jungle-800 to-emerald-900 text-white px-6">
     <div class="w-24 h-24 rounded-full bg-white p-1.5 shadow-2xl border-2 border-maya-400 mb-5 flex items-center justify-center overflow-hidden">
-      <img src="logo.png" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+      <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
     </div>
     <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-center">Reserva Natural de Punta Laguna</h1>
     <p class="text-maya-400 text-xs sm:text-sm tracking-[0.22em] uppercase mt-1.5 font-semibold">Otoch Ma'ax Yetel Kooh</p>
@@ -217,7 +217,7 @@
       <div class="flex items-center justify-between h-20 gap-3">
         <a href="#inicio" class="flex items-center gap-3 group shrink-0">
           <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-maya-400 shadow-md overflow-hidden shrink-0">
-            <img src="logo.png" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+            <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
           </div>
           <div class="leading-tight">
             <span class="block font-serif text-white font-bold text-sm sm:text-base lg:text-lg tracking-tight">Reserva Natural de Punta Laguna</span>
@@ -550,7 +550,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
       <div class="flex items-center gap-4">
         <div class="w-14 h-14 rounded-full bg-white p-1 border-2 border-maya-400 overflow-hidden shrink-0">
-          <img src="logo.png" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+          <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
         </div>
         <div>
           <div class="font-serif font-bold text-white text-lg">Reserva Natural de Punta Laguna</div>
@@ -691,7 +691,7 @@
         <div id="admin-tab-media" class="admin-tab-content hidden space-y-4">
           <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 flex flex-col sm:flex-row items-center gap-6">
             <div class="w-24 h-24 rounded-full bg-white p-1.5 border-2 border-maya-400 shadow overflow-hidden shrink-0">
-              <img src="logo.png" class="js-user-logo w-full h-full object-contain rounded-full" alt="Vista previa del logo" />
+              <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Vista previa del logo" />
             </div>
             <div class="flex-1 text-center sm:text-left">
               <h4 class="font-bold text-jungle-900 text-base">Logo Oficial de la Reserva</h4>
@@ -1166,17 +1166,14 @@
       showToast(currentLang === 'es' ? 'Idioma: Español' : 'Language: English');
     }
 
-    const DEFAULT_USER_LOGO = 'logo.png';
+    const DEFAULT_USER_LOGO = 'logo.jpeg';
 
     function applyLogos() {
       const customLogo = localStorage.getItem('pl_custom_logo');
       const src = customLogo || DEFAULT_USER_LOGO;
       document.querySelectorAll('.js-user-logo').forEach(img => {
         img.src = src;
-        img.onerror = () => {
-          img.onerror = null;
-          img.src = LOGO_CLEAN_SVG;
-        };
+        img.onerror = null;
       });
     }
     window.applyLogos = applyLogos;
