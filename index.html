@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva Natural de Punta Laguna — Otoch Ma'ax Yetel Kooh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            jungle: {
+              800: '#0b442d',
+              900: '#083222',
+              950: '#052217',
+            },
+            maya: {
+              400: '#f4c84c',
+              500: '#d4af37',
+              600: '#b8921f',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f6faf7;
+      color: #132a1e;
+      overflow-x: hidden;
+    }
+
+    .bg-animated-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #f6faf7;
+    }
+    .bg-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(65px);
+      opacity: 0.7;
+      will-change: transform;
+    }
+    .bg-orb-1 {
+      width: 48vw; height: 48vw; min-width: 320px; min-height: 320px;
+      top: 10%; left: -8%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);
+      animation: orbDrift1 14s ease-in-out infinite;
+    }
+    .bg-orb-2 {
+      width: 44vw; height: 44vw; min-width: 300px; min-height: 300px;
+      top: 44%; right: -10%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.32), transparent 70%);
+      animation: orbDrift2 16s ease-in-out infinite;
+    }
+    .bg-orb-3 {
+      width: 40vw; height: 40vw; min-width: 280px; min-height: 280px;
+      bottom: -8%; left: 20%;
+      background: radial-gradient(circle, rgba(8, 145, 178, 0.28), transparent 70%);
+      animation: orbDrift3 15s ease-in-out infinite;
+    }
+    @keyframes orbDrift1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(12vw, 8vh, 0) scale(1.15); }
+    }
+    @keyframes orbDrift2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-10vw, -10vh, 0) scale(1.12); }
+    }
+    @keyframes orbDrift3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(9vw, -8vh, 0) scale(1.18); }
+    }
+
+    main, section, footer { position: relative; z-index: 1; }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.1s ease-in-out, transform 7s ease-out;
+    }
+    .hero-slide.active { opacity: 1; transform: scale(1); }
+
+    #splash-screen { transition: opacity 0.6s ease, visibility 0.6s ease; }
+    #splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .featured-glow {
+      position: relative;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, #d4af37, #10b981, #f4c84c, #047857);
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite;
+      padding: 2.5px;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .glass-nav {
+      background: rgba(8, 50, 34, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .glass-pill {
+      background: rgba(5, 34, 23, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-shimmer:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(11, 68, 45, 0.4); }
+    .btn-shimmer::after {
+      content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+      transform: skewX(-20deg); transition: left 0.65s ease;
+    }
+    .btn-shimmer:hover::after { left: 140%; }
+
+    .tilt-card { transition: transform 0.25s ease, box-shadow 0.25s ease; transform-style: preserve-3d; will-change: transform; }
+    #hero-carousel { will-change: transform; transform: translate3d(0, 0, 0); }
+
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .animate-float-slow { animation: floatSlow 3.5s ease-in-out infinite; }
+
+    @keyframes heroBlurIn {
+      from { opacity: 0; filter: blur(8px); transform: translateY(20px); }
+      to { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+    .hero-stagger-1 { opacity: 0; animation: heroBlurIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+    .hero-stagger-2 { opacity: 0; animation: heroBlurIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards; }
+    .hero-stagger-3 { opacity: 0; animation: heroBlurIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards; }
+    .hero-stagger-4 { opacity: 0; animation: heroBlurIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.64s forwards; }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 60;
+      background: linear-gradient(90deg, #d4af37, #10b981, #f4c84c);
+      transition: width 0.1s linear;
+    }
+
+    #cursor-glow {
+      position: fixed; top: 0; left: 0; width: 260px; height: 260px; border-radius: 9999px;
+      pointer-events: none; z-index: 35; transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(244, 200, 76, 0.16) 0%, rgba(16, 185, 129, 0.08) 40%, transparent 72%);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .cursor-spark {
+      position: fixed; width: 6px; height: 6px; border-radius: 9999px; pointer-events: none; z-index: 55;
+      background: radial-gradient(circle, #f4c84c 0%, #10b981 100%);
+      box-shadow: 0 0 8px rgba(244, 200, 76, 0.8);
+      animation: sparkFade 0.65s ease-out forwards;
+    }
+    @keyframes sparkFade {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+      100% { transform: translate(-50%, calc(-50% - 18px)) scale(0.1); opacity: 0; }
+    }
+
+    @keyframes monkeySway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    .spider-monkey-bg { transform-origin: 70% 0%; animation: monkeySway 6.5s ease-in-out infinite; pointer-events: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-maya-400 selection:text-jungle-950">
+
+  <div class="bg-animated-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <div id="scroll-progress"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ===== SPLASH SCREEN ===== -->
+  <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-jungle-900 via-jungle-800 to-emerald-900 text-white px-6">
+    <div class="w-24 h-24 rounded-full bg-white p-1.5 shadow-2xl border-2 border-maya-400 mb-5 flex items-center justify-center overflow-hidden">
+      <img class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+    </div>
+    <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-center">Reserva Natural de Punta Laguna</h1>
+    <p class="text-maya-400 text-xs sm:text-sm tracking-[0.22em] uppercase mt-1.5 font-semibold">Otoch Ma'ax Yetel Kooh</p>
+    <div class="w-48 h-1 bg-white/20 rounded-full overflow-hidden mt-6">
+      <div id="splash-bar" class="h-full bg-gradient-to-r from-maya-400 to-emerald-400 rounded-full w-0 transition-all duration-700 ease-out"></div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-maya-400 shadow-md overflow-hidden shrink-0">
+            <img class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-white font-bold text-sm sm:text-base lg:text-lg tracking-tight">Reserva Natural de Punta Laguna</span>
+            <span class="block text-maya-400 text-[10px] sm:text-xs tracking-[0.18em] uppercase font-semibold">Otoch Ma'ax Yetel Kooh</span>
+          </div>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-emerald-50">
+          <a href="#inicio" class="hover:text-maya-400 transition" data-i18n="nav_home">Inicio</a>
+          <a href="#experiencias" class="hover:text-maya-400 transition" data-i18n="nav_exp">Experiencias</a>
+          <a href="#antes-de-tu-visita" class="hover:text-maya-400 transition" data-i18n="nav_before">Antes de ir</a>
+          <a href="#galeria" class="hover:text-maya-400 transition" data-i18n="nav_gallery">Galería</a>
+          <a href="#como-llegar" class="hover:text-maya-400 transition" data-i18n="nav_location">¿Cómo llegar?</a>
+          <a href="#faq" class="hover:text-maya-400 transition" data-i18n="nav_faq">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition" title="Cambiar idioma">
+            ES / EN
+          </button>
+          <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-maya-400 to-maya-500 text-jungle-950 font-bold text-xs sm:text-sm shadow-lg hover:brightness-105 transition btn-shimmer">
+            <span data-i18n="btn_book_now">Reservar Ahora</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg text-white hover:bg-white/10 transition" aria-label="Menú">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden bg-jungle-900 border-t border-white/10 px-4 py-4 space-y-2 text-sm text-white">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_home">Inicio</a>
+      <a href="#experiencias" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_exp">Experiencias</a>
+      <a href="#antes-de-tu-visita" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_before">Antes de tu visita</a>
+      <a href="#galeria" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_gallery">Galería</a>
+      <a href="#como-llegar" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_location">¿Cómo llegar?</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_faq">FAQ</a>
+      <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-maya-400 to-maya-500 text-jungle-950 font-bold" data-i18n="btn_book_now">Reservar Ahora</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO WITH AUTO-PLAYING CAROUSEL (SOLO TUS FOTOS) ===== -->
+  <section id="inicio" class="relative min-h-[92vh] pt-20 pb-16 flex flex-col justify-between overflow-hidden bg-jungle-900">
+    <div id="hero-carousel" class="absolute inset-0"></div>
+
+    <div class="absolute inset-0 bg-gradient-to-r from-jungle-950/75 via-jungle-900/45 to-jungle-950/35"></div>
+    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f6faf7] to-transparent"></div>
+
+    <div class="spider-monkey-bg hidden md:block absolute top-0 right-12 lg:right-24 z-[5] w-40 lg:w-52 opacity-20" aria-hidden="true">
+      <svg viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-lg">
+        <path d="M150 0 C148 55, 136 92, 128 135" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
+        <path d="M144 42 C164 36, 178 44, 188 32" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+        <path d="M138 78 C118 72, 108 82, 96 70" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="188" cy="30" rx="12" ry="5" transform="rotate(-20 188 30)" fill="#10b981"/>
+        <ellipse cx="94" cy="68" rx="11" ry="5" transform="rotate(18 94 68)" fill="#10b981"/>
+        <path d="M128 135 C115 110, 148 96, 136 146 C126 178, 108 190, 102 204" stroke="#f4c84c" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="102" cy="218" rx="18" ry="26" transform="rotate(12 102 218)" fill="#f4c84c"/>
+        <circle cx="96" cy="186" r="14" fill="#f4c84c"/>
+        <circle cx="88" cy="184" r="3.5" fill="#083222"/>
+        <path d="M90 212 C64 232, 48 260, 42 292" stroke="#f4c84c" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M112 218 C132 240, 148 262, 162 288" stroke="#f4c84c" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M98 242 C82 268, 76 292, 68 318" stroke="#f4c84c" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M110 242 C118 268, 128 292, 138 316" stroke="#f4c84c" stroke-width="7.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-12">
+      <div class="max-w-2xl text-white">
+        <div class="hero-stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>4.6 ★ Google (84 reseñas) · Sitio Web Oficial</span>
+        </div>
+
+        <h2 class="hero-stagger-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] drop-shadow-lg" data-i18n="hero_title">
+          Vive la Selva Maya con Monos Araña en Libertad
+        </h2>
+
+        <p class="hero-stagger-3 mt-5 text-base sm:text-lg text-emerald-50/95 leading-relaxed drop-shadow" data-i18n="hero_subtitle">
+          Caminata con guías locales, ceremonia maya de purificación, canoa, tirolesa de 250 m sobre la laguna, cenote con rappel de 12 m y tour nocturno en Yucatán.
+        </p>
+
+        <div class="hero-stagger-4 mt-8 flex flex-wrap items-center gap-4">
+          <button onclick="openBookingModal()" class="px-7 py-4 rounded-full bg-gradient-to-r from-maya-400 to-maya-500 text-jungle-950 font-extrabold text-sm sm:text-base shadow-xl hover:brightness-105 transition btn-shimmer" data-i18n="hero_cta_book">
+            Reservar mi Experiencia
+          </button>
+          <a href="#experiencias" class="inline-flex items-center gap-2 px-6 py-4 rounded-full glass-pill text-white font-bold text-sm sm:text-base hover:bg-white/20 transition btn-shimmer" data-i18n="hero_cta_exp">
+            Ver Experiencias
+          </a>
+          <a id="hero-wa-link" href="https://wa.me/529861172400" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-4 rounded-full glass-pill border-emerald-400/40 text-white font-bold text-sm sm:text-base hover:bg-emerald-600/40 transition">
+            <span>WhatsApp Directo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="changeHeroSlide(-1)" aria-label="Foto anterior" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-pill text-white items-center justify-center hover:bg-white/30 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button onclick="changeHeroSlide(1)" aria-label="Siguiente foto" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-pill text-white items-center justify-center hover:bg-white/30 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-wrap items-center justify-between gap-4 pb-2">
+      <div id="hero-caption" class="px-4 py-1.5 rounded-full glass-pill text-white text-xs sm:text-sm font-medium shadow"></div>
+      <div id="hero-dots" class="flex items-center gap-2 px-3 py-2 rounded-full glass-pill"></div>
+    </div>
+  </section>
+
+  <!-- ===== STATS STRIP ===== -->
+  <section class="relative z-20 mt-6 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white rounded-3xl shadow-xl border border-emerald-900/10 p-6 sm:p-8 reveal">
+      <div class="text-center">
+        <div class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-800">250 m</div>
+        <div class="text-xs sm:text-sm text-emerald-900/70 font-medium mt-1" data-i18n="stat_zip">Tirolesa sobre la laguna</div>
+      </div>
+      <div class="text-center">
+        <div class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-800">12 m</div>
+        <div class="text-xs sm:text-sm text-emerald-900/70 font-medium mt-1" data-i18n="stat_rappel">Descenso rappel al cenote</div>
+      </div>
+      <div class="text-center">
+        <div class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-800">25–30 m</div>
+        <div class="text-xs sm:text-sm text-emerald-900/70 font-medium mt-1" data-i18n="stat_cenote">Diámetro del cenote</div>
+      </div>
+      <div class="text-center">
+        <div class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-800">4.6 ★</div>
+        <div class="text-xs sm:text-sm text-emerald-900/70 font-medium mt-1" data-i18n="stat_rating">84 reseñas en Google</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCIAS / PAQUETES ===== -->
+  <section id="experiencias" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700" data-i18n="exp_eyebrow">Nuestros Paquetes Oficiales</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="exp_title">Elige tu Aventura en Punta Laguna</h2>
+      <p class="text-emerald-900/75 mt-3 text-sm sm:text-base" data-i18n="exp_sub">Guías locales comunitarios certificados. Reserva directa sin intermediarios.</p>
+    </div>
+
+    <div id="experiences-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch"></div>
+  </section>
+
+  <!-- ===== DOBLE ENFOQUE: NATURALEZA Y AVENTURA ===== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="group relative h-[380px] sm:h-[420px] rounded-3xl overflow-hidden shadow-xl border border-emerald-900/10 tilt-card reveal bg-jungle-900">
+        <img src="foto (1).jpg" onerror="if(!this.dataset.alt){this.dataset.alt=1;this.src='foto (1)_2.jpg';}" alt="Mono araña de Yucatán en libertad" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/90 via-jungle-950/30 to-transparent"></div>
+        <div class="absolute bottom-6 inset-x-6 text-white">
+          <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-3">Naturaleza &amp; Biodiversidad</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Santuario del Mono Araña y Aullador</h3>
+          <p class="text-emerald-50/90 text-sm mt-2">Observación respetuosa de fauna silvestre en la selva alta maya junto a guías comunitarios certificados.</p>
+          <button onclick="openBookingModal('pkg1')" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-jungle-950 font-bold text-xs sm:text-sm btn-shimmer">
+            Reservar Caminata
+          </button>
+        </div>
+      </div>
+
+      <div class="group relative h-[380px] sm:h-[420px] rounded-3xl overflow-hidden shadow-xl border border-emerald-900/10 tilt-card reveal bg-jungle-900">
+        <img src="foto (10).jpg" onerror="if(!this.dataset.alt){this.dataset.alt=1;this.src='foto (10)_2.jpg';}" alt="Tirolesa y actividades de aventura en Punta Laguna" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/90 via-jungle-950/30 to-transparent"></div>
+        <div class="absolute bottom-6 inset-x-6 text-white">
+          <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] font-bold uppercase tracking-wider text-maya-400 mb-3">Aventura &amp; Adrenalina</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Tirolesa 250 m, Canoa y Cenote</h3>
+          <p class="text-emerald-50/90 text-sm mt-2">Cruza la laguna en tirolesa y canoa, vive la ceremonia maya y desciende 12 m en rappel al cenote.</p>
+          <button onclick="openBookingModal('pkg2')" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-maya-400 to-maya-500 text-jungle-950 font-extrabold text-xs sm:text-sm btn-shimmer">
+            Reservar Aventura Completa
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ANTES DE TU VISITA ===== -->
+  <section id="antes-de-tu-visita" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Información útil</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2">Antes de tu visita</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/10 reveal">
+        <div class="text-3xl mb-3">🕗</div>
+        <h3 class="font-bold text-jungle-900 mb-1">Horario de la Reserva</h3>
+        <p class="text-sm text-emerald-900/75">Abierto todos los días de <strong>8:00 AM a 5:00 PM</strong> (hora local de Quintana Roo, CST).</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/10 reveal">
+        <div class="text-3xl mb-3">🌿</div>
+        <h3 class="font-bold text-jungle-900 mb-1">Qué traer</h3>
+        <p class="text-sm text-emerald-900/75">Ropa cómoda, calzado cerrado, traje de baño, toalla y repelente <strong>biodegradable</strong>.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/10 reveal">
+        <div class="text-3xl mb-3">💳</div>
+        <h3 class="font-bold text-jungle-900 mb-1">Pagos flexibles</h3>
+        <p class="text-sm text-emerald-900/75">Aceptamos efectivo en pesos mexicanos (MXN) y reservas el mismo día según disponibilidad.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/10 reveal">
+        <div class="text-3xl mb-3">🎫</div>
+        <h3 class="font-bold text-jungle-900 mb-1">Ticket Digital</h3>
+        <p class="text-sm text-emerald-900/75">Al reservar recibes tu folio por WhatsApp para presentarlo directamente en la entrada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIKTOK SHOWCASE ===== -->
+  <section class="bg-jungle-900 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-maya-400">TikTok Oficial</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold mt-2">Síguenos en <span id="tiktok-handle-text" class="text-maya-400">@punta.laguna.yucatan</span></h2>
+          <p class="text-emerald-100/80 mt-2 text-sm sm:text-base">Avistamientos diarios de monos araña, saltos en tirolesa y recorridos en el cenote.</p>
+        </div>
+        <a id="tiktok-profile-link" href="https://www.tiktok.com/@punta.laguna.yucatan" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-jungle-950 font-bold text-sm hover:bg-maya-400 transition shrink-0 shadow-lg">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          <span>Ver perfil en TikTok</span>
+        </a>
+      </div>
+
+      <div class="mb-4 flex justify-center reveal">
+        <blockquote class="tiktok-embed w-full max-w-[780px] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-white/5" cite="https://www.tiktok.com/@punta.laguna.yucatan" data-unique-id="punta.laguna.yucatan" data-embed-type="creator" style="max-width: 780px; min-width: 288px;">
+          <section>
+            <a target="_blank" rel="noopener" href="https://www.tiktok.com/@punta.laguna.yucatan?refer=creator_embed">@punta.laguna.yucatan</a>
+          </section>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== YOUTUBE OFICIAL (SIN ERROR 153) ===== -->
+  <section id="youtube" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+      <div>
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-red-600">YouTube Oficial</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2">Nuestro Último Video</h2>
+        <p class="text-emerald-900/75 mt-2 text-sm sm:text-base">Conoce la experiencia real en Punta Laguna desde nuestro canal de YouTube.</p>
+      </div>
+      <a id="youtube-video-link" href="https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition shrink-0 shadow-lg btn-shimmer">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span>Ver en YouTube</span>
+      </a>
+    </div>
+
+    <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-emerald-900/10 bg-jungle-950 reveal">
+      <div id="youtube-player-wrapper" class="relative w-full aspect-video bg-jungle-950 overflow-hidden">
+        <img id="youtube-thumb-img" src="https://img.youtube.com/vi/NQ8zu_Ep3wE/hqdefault.jpg" alt="Miniatura del último video de Punta Laguna" class="absolute inset-0 w-full h-full object-cover opacity-90" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20 flex flex-col items-center justify-center gap-4 p-6 text-center">
+          <button type="button" onclick="playYouTubeVideo()" aria-label="Reproducir video" class="w-20 h-20 rounded-full bg-red-600 hover:bg-red-700 text-white shadow-2xl flex items-center justify-center transition hover:scale-110">
+            <svg class="w-9 h-9 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <span class="text-white font-semibold text-sm sm:text-base drop-shadow">Haz clic para reproducir el video</span>
+          <a id="youtube-fallback-link" href="https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm border border-white/25 transition">
+            O ábrelo directamente en YouTube ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERÍA (OCULTA POR DEFECTO) ===== -->
+  <section id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Fotografías Reales</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2">Galería de Punta Laguna</h2>
+      <button type="button" id="gallery-toggle-btn" onclick="toggleGalleryVisibility()" aria-expanded="false" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-emerald-900/15 text-jungle-900 font-bold text-xs sm:text-sm shadow-sm hover:bg-emerald-50 transition">
+        <span id="gallery-toggle-text">Mostrar galería</span>
+        <svg id="gallery-toggle-icon" class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+      </button>
+    </div>
+    <div id="gallery-content" class="hidden">
+      <div id="gallery-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 reveal"></div>
+      <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===== ¿CÓMO LLEGAR? ===== -->
+  <section id="como-llegar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Ubicación</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2">¿Cómo llegar a Punta Laguna?</h2>
+        <p class="text-emerald-900/75 mt-3 text-sm sm:text-base leading-relaxed">
+          Estamos ubicados sobre la carretera Nuevo Xcan – Cobá, en el corazón de la selva maya entre Yucatán y Quintana Roo.
+        </p>
+        <div class="grid grid-cols-2 gap-4 mt-6">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+            <div class="text-xs text-emerald-700 font-semibold">Desde Cobá</div>
+            <div class="font-serif text-xl font-bold text-jungle-900">20 min</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+            <div class="text-xs text-emerald-700 font-semibold">Desde Tulum</div>
+            <div class="font-serif text-xl font-bold text-jungle-900">1 h</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+            <div class="text-xs text-emerald-700 font-semibold">Desde Valladolid</div>
+            <div class="font-serif text-xl font-bold text-jungle-900">1 h 10 min</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10">
+            <div class="text-xs text-emerald-700 font-semibold">Desde Playa del Carmen</div>
+            <div class="font-serif text-xl font-bold text-jungle-900">1 h 45 min</div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Punta+Laguna+Otoch+Maax+Yetel+Kooh" target="_blank" rel="noopener" class="mt-7 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-jungle-800 hover:bg-jungle-900 text-white font-bold text-sm transition shadow-md">
+          Abrir en Google Maps
+        </a>
+      </div>
+      <div class="rounded-3xl overflow-hidden shadow-xl border border-emerald-900/10 h-80 sm:h-96 bg-emerald-100 reveal">
+        <iframe
+          title="Mapa de Punta Laguna"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Punta+Laguna+Otoch+Maax+Yetel+Kooh&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="bg-white/60 backdrop-blur-sm border-t border-emerald-900/10 py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Dudas frecuentes</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2">Preguntas Frecuentes</h2>
+      </div>
+      <div id="faq-list" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-jungle-950 text-emerald-100 py-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-white p-1 border-2 border-maya-400 overflow-hidden shrink-0">
+          <img class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+        </div>
+        <div>
+          <div class="font-serif font-bold text-white text-lg">Reserva Natural de Punta Laguna</div>
+          <div class="text-maya-400 text-xs tracking-[0.18em] uppercase font-semibold">Otoch Ma'ax Yetel Kooh</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-emerald-200/80">
+        <a href="#experiencias" class="hover:text-maya-400 transition">Experiencias</a>
+        <a href="#galeria" class="hover:text-maya-400 transition">Galería</a>
+        <a href="#como-llegar" class="hover:text-maya-400 transition">¿Cómo llegar?</a>
+        <a id="footer-wa-link" href="https://wa.me/529861172400" target="_blank" rel="noopener" class="hover:text-maya-400 transition">WhatsApp</a>
+        <button onclick="openAdminModal()" class="text-emerald-300/70 hover:text-maya-400 font-semibold transition flex items-center gap-1">
+          🔒 Admin
+        </button>
+      </div>
+
+      <div class="text-xs text-emerald-200/60">© 2026 Reserva Natural de Punta Laguna</div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+  <a id="floating-wa" href="https://wa.me/529861172400" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition hover:scale-110 animate-float-slow">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m4.52 10.6c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29"/></svg>
+  </a>
+
+  <!-- ===== BOOKING MODAL ===== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jungle-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-emerald-50 text-jungle-900 hover:bg-emerald-100 flex items-center justify-center font-bold">✕</button>
+      <h3 class="font-serif text-2xl font-extrabold text-jungle-900">Reserva tu visita</h3>
+      <p class="text-sm text-emerald-900/70 mt-1">Se registra al instante y se abre tu confirmación en WhatsApp.</p>
+
+      <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4 mt-6">
+        <div>
+          <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Nombre completo</label>
+          <input id="bk-name" type="text" required placeholder="Ej. Ana García" class="w-full px-4 py-3 rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Teléfono / WhatsApp</label>
+            <input id="bk-phone" type="tel" required placeholder="+52 999 000 0000" class="w-full px-4 py-3 rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Personas</label>
+            <input id="bk-guests" type="number" min="1" max="30" value="2" required class="w-full px-4 py-3 rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Fecha</label>
+            <input id="bk-date" type="date" required class="w-full px-4 py-3 rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Paquete</label>
+            <select id="bk-package" required class="w-full px-4 py-3 rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-white"></select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-jungle-800 hover:brightness-110 text-white font-extrabold text-sm shadow-lg transition btn-shimmer">
+          Confirmar y enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-jungle-950/90 backdrop-blur-md p-4">
+    <button class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center hover:bg-white/25">✕</button>
+    <img id="lightbox-img" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain" alt="Vista ampliada" />
+    <div id="lightbox-caption" class="absolute bottom-6 px-5 py-2 rounded-full bg-black/60 text-white text-sm"></div>
+  </div>
+
+  <!-- ===== TOAST MESSAGE ===== -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-[120] hidden px-6 py-3 rounded-full bg-jungle-900 text-white text-sm font-semibold shadow-2xl border border-maya-400/60"></div>
+
+  <!-- ===== ADMIN DASHBOARD MODAL (PIN: 2026) ===== -->
+  <div id="admin-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-jungle-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button onclick="closeAdminModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-emerald-50 text-jungle-900 hover:bg-emerald-100 flex items-center justify-center font-bold">✕</button>
+
+      <div id="admin-login-view" class="max-w-sm mx-auto text-center py-10">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-jungle-900 text-maya-400 flex items-center justify-center text-3xl mb-4">🔒</div>
+        <h3 class="font-serif text-2xl font-bold text-jungle-900">Dashboard Administrador</h3>
+        <p class="text-sm text-emerald-900/70 mt-1">Ingresa tu PIN de seguridad (predeterminado: <strong>2026</strong>).</p>
+        <input id="admin-pin-input" type="password" placeholder="PIN" class="w-full mt-5 px-4 py-3 text-center tracking-[0.4em] font-bold rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <button onclick="loginAdmin()" class="w-full mt-4 py-3 rounded-xl bg-jungle-800 hover:bg-jungle-900 text-white font-bold text-sm transition">Entrar</button>
+      </div>
+
+      <div id="admin-panel-view" class="hidden">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-900/10 pb-4 mb-6">
+          <div>
+            <h3 class="font-serif text-2xl font-extrabold text-jungle-900">Panel de Control — Punta Laguna</h3>
+            <p class="text-xs text-emerald-700 font-medium">Gestión privada de reservas, precios, logo y contacto.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <button onclick="switchAdminTab('resumen')" class="admin-tab-btn px-4 py-2 rounded-full bg-jungle-800 text-white" data-tab="resumen">Resumen</button>
+            <button onclick="switchAdminTab('reservas')" class="admin-tab-btn px-4 py-2 rounded-full bg-emerald-50 text-jungle-900" data-tab="reservas">Reservas</button>
+            <button onclick="switchAdminTab('media')" class="admin-tab-btn px-4 py-2 rounded-full bg-emerald-50 text-jungle-900" data-tab="media">Logo y Fotos</button>
+            <button onclick="switchAdminTab('ajustes')" class="admin-tab-btn px-4 py-2 rounded-full bg-emerald-50 text-jungle-900" data-tab="ajustes">Ajustes</button>
+          </div>
+        </div>
+
+        <div id="admin-tab-resumen" class="admin-tab-content grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Total Reservas</div>
+            <div id="kpi-total" class="font-serif text-3xl font-extrabold text-jungle-900 mt-1">0</div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-5 border border-amber-200">
+            <div class="text-xs font-bold text-amber-700 uppercase">Total Visitantes</div>
+            <div id="kpi-guests" class="font-serif text-3xl font-extrabold text-jungle-900 mt-1">0</div>
+          </div>
+          <div class="bg-teal-50 rounded-2xl p-5 border border-teal-200">
+            <div class="text-xs font-bold text-teal-700 uppercase">Paquetes Activos</div>
+            <div class="font-serif text-3xl font-extrabold text-jungle-900 mt-1">3</div>
+          </div>
+        </div>
+
+        <div id="admin-tab-reservas" class="admin-tab-content hidden">
+          <div class="flex justify-end mb-3">
+            <button onclick="exportReservationsCSV()" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Exportar CSV</button>
+          </div>
+          <div class="overflow-x-auto border border-emerald-900/10 rounded-2xl">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-emerald-50 text-jungle-900">
+                <tr>
+                  <th class="p-3 font-bold">Nombre</th>
+                  <th class="p-3 font-bold">Paquete</th>
+                  <th class="p-3 font-bold">Fecha</th>
+                  <th class="p-3 font-bold">Personas</th>
+                  <th class="p-3 font-bold">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reservations-tbody" class="divide-y divide-emerald-900/10"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-tab-media" class="admin-tab-content hidden space-y-4">
+          <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 flex flex-col sm:flex-row items-center gap-6">
+            <div class="w-24 h-24 rounded-full bg-white p-1.5 border-2 border-maya-400 shadow overflow-hidden shrink-0">
+              <img class="js-user-logo w-full h-full object-contain rounded-full" alt="Vista previa del logo" />
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <h4 class="font-bold text-jungle-900 text-base">Logo Oficial de la Reserva</h4>
+              <p class="text-xs text-emerald-900/75 mt-1">Solo tú como administrador puedes cambiar el logo. Se comprime automáticamente para guardarse en el navegador.</p>
+              <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-3">
+                <label class="cursor-pointer px-4 py-2 rounded-xl bg-jungle-800 hover:bg-jungle-900 text-white text-xs font-bold transition">
+                  Subir Logo Oficial
+                  <input type="file" accept="image/*" class="hidden" onchange="handleAdminMediaUpload(event, 'logo')" />
+                </label>
+                <button type="button" onclick="resetAdminMedia()" class="px-4 py-2 rounded-xl bg-white border border-emerald-900/20 text-jungle-900 text-xs font-bold hover:bg-emerald-100 transition">Restaurar predeterminado</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-tab-ajustes" class="admin-tab-content hidden">
+          <form onsubmit="saveAdminSettings(event)" class="space-y-4 max-w-md">
+            <div>
+              <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">WhatsApp Oficial (solo dígitos con lada)</label>
+              <input id="set-wa" type="text" placeholder="529861172400" class="w-full px-4 py-2.5 rounded-xl border border-emerald-900/20 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Usuario de TikTok</label>
+              <input id="set-tiktok" type="text" placeholder="@punta.laguna.yucatan" class="w-full px-4 py-2.5 rounded-xl border border-emerald-900/20 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Enlace del último video de YouTube</label>
+              <input id="set-youtube" type="text" placeholder="https://youtu.be/NQ8zu_Ep3wE" class="w-full px-4 py-2.5 rounded-xl border border-emerald-900/20 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Nuevo PIN (opcional)</label>
+              <input id="set-pin" type="password" placeholder="Dejar vacío para mantener" class="w-full px-4 py-2.5 rounded-xl border border-emerald-900/20 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Guardar Ajustes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LOGO_CLEAN_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="58" fill="#0b442d" stroke="#d4af37" stroke-width="4"/>
+        <circle cx="60" cy="48" r="22" fill="#10b981" opacity="0.28"/>
+        <path d="M60 76 L60 44" stroke="#d4af37" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="48" cy="44" r="14" fill="#10b981"/>
+        <circle cx="72" cy="44" r="14" fill="#059669"/>
+        <circle cx="60" cy="34" r="15" fill="#34d399"/>
+        <path d="M26 84 Q60 66 94 84" stroke="#38bdf8" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M36 94 Q60 82 84 94" stroke="#f4c84c" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>`
+    );
+
+    const USER_PHOTOS = {
+      muelle: 'foto (9).jpg',
+      tirolesa: 'foto (10).jpg',
+      monoArana: 'foto (1).jpg',
+      monosFamilia: 'foto (2).jpg',
+      monoAulladorHojas: 'foto (3).jpg',
+      monoAulladorRama: 'foto (4).jpg',
+      cocodriloNoche: 'foto (7).jpg',
+      gecko: 'foto (5).jpg',
+      arana: 'foto (6).jpg',
+      serpiente: 'foto (8).jpg',
+      cenoteEscalera: 'foto (12).jpg',
+      canoa: 'foto (13).jpg',
+      ceremoniaMaya: 'foto (15).jpg',
+      altarMaya: 'foto (17).jpg',
+      monoCola: 'foto (18).jpg',
+      monoRama: 'foto (19).jpg',
+      serpienteVerde: 'foto (31).png',
+      cocodriloCria: 'foto (32).png',
+      monoCria: 'foto (33).png',
+      tortuga: 'foto (34).png',
+      piramideMaya: 'foto (35).png',
+      muelleAereo: 'foto (36).png',
+      cocodriloDia: 'foto (37).png',
+      aranaNoche: 'foto (38).png',
+      aranaDia: 'foto (39).png',
+      aranaHojarasca: 'foto (40).png',
+      serpienteRamaNoche: 'foto (21).png',
+      monoAulladorPar: 'foto (22).png',
+      coralillo: 'foto (23).png',
+      tucancillo: 'foto (24).png',
+      monoAulladorCerca: 'foto (25).png',
+      serpienteTronco: 'foto (26).png',
+      serpienteRoca: 'foto (27).png',
+      aranaLoboMacro: 'foto (28).png',
+      monoAranaJoven: 'foto (29).png',
+      pajaroToh: 'foto (11).png',
+      tirolesaArboles: 'foto (12).png',
+      canoaAmarilla: 'foto (13).png',
+      tirolesaAgua: 'foto (14).png',
+      monoColgado: 'foto (15).png',
+      monoJovenRama: 'foto (16).png',
+      monoRetratoHojas: 'foto (17).png',
+      monoPrimerPlano: 'foto (18).png',
+      monoComiendoFruta: 'foto (19).png',
+      monoRamaMusgo: 'foto (20).png',
+      canoaVerdeSol: 'foto (1).png',
+      muelleReflejo: 'foto (2).png',
+      orillaLaguna: 'foto (3).png',
+      rappelCenote: 'foto (4).png',
+      monoTrepando: 'foto (5).png',
+      chamanMaya: 'foto (6).png',
+      monoSuspendido: 'foto (7).png',
+      cenoteAguas: 'foto (8).png',
+      tendarapo: 'foto (9).png',
+      aveRapaz: 'foto (10).png'
+    };
+
+    const heroSlidesData = [
+      { img: USER_PHOTOS.muelle, caption: '1 / 5 · Muelle y laguna cristalina de Punta Laguna' },
+      { img: USER_PHOTOS.tirolesa, caption: '2 / 5 · Tirolesa de 250 m sobre la laguna' },
+      { img: USER_PHOTOS.monoArana, caption: '3 / 5 · Mono araña en libertad en Punta Laguna' },
+      { img: USER_PHOTOS.monoAulladorHojas, caption: '4 / 5 · Mono aullador negro en su hábitat natural' },
+      { img: USER_PHOTOS.monosFamilia, caption: '5 / 5 · Familia de monos araña en la selva maya' }
+    ];
+
+    const packagesData = [
+      {
+        id: 'pkg1',
+        name: 'Paquete 1 · Caminata con Monos',
+        duration: '1 hora',
+        badge: 'Ideal para familias',
+        featured: false,
+        img: USER_PHOTOS.monoAulladorHojas,
+        imgs: [
+          USER_PHOTOS.monoAulladorHojas,
+          USER_PHOTOS.monoArana,
+          USER_PHOTOS.monosFamilia,
+          USER_PHOTOS.monoAulladorRama,
+          USER_PHOTOS.monoCola,
+          USER_PHOTOS.monoRama
+        ],
+        desc: 'Caminata guiada en la selva maya para observar monos araña y monos aulladores en su hábitat natural con guía local certificado.'
+      },
+      {
+        id: 'pkg2',
+        name: 'Paquete 2 · Aventura Completa',
+        duration: '2.5 horas',
+        badge: '★ Más Popular',
+        featured: true,
+        img: USER_PHOTOS.muelle,
+        imgs: [
+          USER_PHOTOS.muelle,
+          USER_PHOTOS.tirolesa,
+          USER_PHOTOS.canoa,
+          USER_PHOTOS.cenoteEscalera,
+          USER_PHOTOS.ceremoniaMaya,
+          USER_PHOTOS.altarMaya
+        ],
+        desc: 'Caminata con monos, ceremonia maya de purificación, paseo en canoa por la laguna, tirolesa de 250 m y cenote con rappel de 12 m.'
+      },
+      {
+        id: 'pkg3',
+        name: 'Paquete 3 · Tour Nocturno',
+        duration: '1.5 horas',
+        badge: 'Experiencia única',
+        featured: false,
+        img: USER_PHOTOS.cocodriloNoche,
+        imgs: [
+          USER_PHOTOS.cocodriloNoche,
+          USER_PHOTOS.serpiente,
+          USER_PHOTOS.gecko,
+          USER_PHOTOS.arana
+        ],
+        desc: 'Expedición guiada al anochecer para descubrir cocodrilos, serpientes, geckos, tendarapos y arañas nocturnas en la selva maya.'
+      }
+    ];
+
+    const galleryCategories = [
+      { id: 'todas', label: 'Todas' },
+      { id: 'laguna', label: 'Laguna y Aventura' },
+      { id: 'monos', label: 'Monos' },
+      { id: 'cultura', label: 'Cultura Maya' },
+      { id: 'fauna', label: 'Fauna Silvestre' },
+      { id: 'nocturno', label: 'Tour Nocturno' }
+    ];
+
+    let activeGalleryCategory = 'todas';
+
+    const galleryData = [
+      { img: USER_PHOTOS.muelle, category: 'laguna', caption: 'Muelle y vista panorámica de Punta Laguna' },
+      { img: USER_PHOTOS.muelleAereo, category: 'laguna', caption: 'Vista aérea del muelle y palapa en la laguna' },
+      { img: USER_PHOTOS.canoaAmarilla, category: 'laguna', caption: 'Canoa amarilla junto al muelle de madera en la laguna' },
+      { img: USER_PHOTOS.tirolesa, category: 'laguna', caption: 'Tirolesa de 250 m sobre la laguna' },
+      { img: USER_PHOTOS.tirolesaArboles, category: 'laguna', caption: 'Salida en tirolesa entre los árboles con vista a la laguna' },
+      { img: USER_PHOTOS.tirolesaAgua, category: 'laguna', caption: 'Cruzando las aguas verdes de Punta Laguna en tirolesa' },
+      { img: USER_PHOTOS.canoa, category: 'laguna', caption: 'Paseo en canoa por la laguna de Punta Laguna' },
+      { img: USER_PHOTOS.canoaVerdeSol, category: 'laguna', caption: 'Remando en canoa verde bajo el sol de Punta Laguna' },
+      { img: USER_PHOTOS.muelleReflejo, category: 'laguna', caption: 'Muelle de madera con reflejo de las nubes en la laguna' },
+      { img: USER_PHOTOS.orillaLaguna, category: 'laguna', caption: 'Orilla natural y aguas esmeralda de Punta Laguna' },
+      { img: USER_PHOTOS.rappelCenote, category: 'laguna', caption: 'Descenso en rappel hacia el interior del cenote' },
+      { img: USER_PHOTOS.cenoteAguas, category: 'laguna', caption: 'Escalera y aguas cristalinas del cenote' },
+      { img: USER_PHOTOS.cenoteEscalera, category: 'laguna', caption: 'Descenso por escalera hacia las aguas cristalinas del cenote' },
+      { img: USER_PHOTOS.monoArana, category: 'monos', caption: 'Mono araña en las copas de los árboles' },
+      { img: USER_PHOTOS.monoCria, category: 'monos', caption: 'Mamá mono araña con su cría en la selva maya' },
+      { img: USER_PHOTOS.monoAranaJoven, category: 'monos', caption: 'Mono araña joven sosteniéndose de una rama' },
+      { img: USER_PHOTOS.monoColgado, category: 'monos', caption: 'Mono araña colgado en lo alto de la selva' },
+      { img: USER_PHOTOS.monoJovenRama, category: 'monos', caption: 'Mono araña joven observando desde las ramas' },
+      { img: USER_PHOTOS.monoRetratoHojas, category: 'monos', caption: 'Retrato de mono araña entre las hojas' },
+      { img: USER_PHOTOS.monoPrimerPlano, category: 'monos', caption: 'Primer plano de mono araña en libertad' },
+      { img: USER_PHOTOS.monoComiendoFruta, category: 'monos', caption: 'Mono araña alimentándose de fruta en la selva' },
+      { img: USER_PHOTOS.monoRamaMusgo, category: 'monos', caption: 'Mono araña descansando sobre una rama con musgo' },
+      { img: USER_PHOTOS.monoTrepando, category: 'monos', caption: 'Mono araña trepando entre las ramas de la selva' },
+      { img: USER_PHOTOS.monoSuspendido, category: 'monos', caption: 'Mono araña suspendido en lo alto de los árboles' },
+      { img: USER_PHOTOS.monoCola, category: 'monos', caption: 'Mono araña balanceándose con su cola prensil' },
+      { img: USER_PHOTOS.monoRama, category: 'monos', caption: 'Mono araña descansando entre las ramas' },
+      { img: USER_PHOTOS.monosFamilia, category: 'monos', caption: 'Familia de monos araña en la selva maya' },
+      { img: USER_PHOTOS.monoAulladorPar, category: 'monos', caption: 'Monos aulladores negros en las ramas altas' },
+      { img: USER_PHOTOS.monoAulladorCerca, category: 'monos', caption: 'Mono aullador alimentándose de hojas frescas' },
+      { img: USER_PHOTOS.monoAulladorHojas, category: 'monos', caption: 'Mono aullador alimentándose de hojas' },
+      { img: USER_PHOTOS.monoAulladorRama, category: 'monos', caption: 'Mono aullador desplazándose por las ramas' },
+      { img: USER_PHOTOS.chamanMaya, category: 'cultura', caption: 'Chamán maya realizando ceremonia de purificación con copal' },
+      { img: USER_PHOTOS.ceremoniaMaya, category: 'cultura', caption: 'Ceremonia maya de purificación con copal' },
+      { img: USER_PHOTOS.altarMaya, category: 'cultura', caption: 'Altar maya tradicional en la selva' },
+      { img: USER_PHOTOS.piramideMaya, category: 'cultura', caption: 'Vestigios arqueológicos en la selva maya' },
+      { img: USER_PHOTOS.aveRapaz, category: 'fauna', caption: 'Ave rapaz de la selva maya posada en una rama' },
+      { img: USER_PHOTOS.pajaroToh, category: 'fauna', caption: 'Pájaro toh (momoto) posado en una rama de la selva' },
+      { img: USER_PHOTOS.tucancillo, category: 'fauna', caption: 'Tucancillo collarejo en las copas de la selva' },
+      { img: USER_PHOTOS.cocodriloDia, category: 'fauna', caption: 'Cocodrilo nadando en las aguas de la laguna' },
+      { img: USER_PHOTOS.tortuga, category: 'fauna', caption: 'Tortuga de la selva en el sendero' },
+      { img: USER_PHOTOS.aranaDia, category: 'fauna', caption: 'Araña de seda dorada en su telaraña' },
+      { img: USER_PHOTOS.tendarapo, category: 'nocturno', caption: 'Tendarapo sobre roca caliza en el recorrido nocturno' },
+      { img: USER_PHOTOS.cocodriloNoche, category: 'nocturno', caption: 'Avistamiento de cocodrilo en el Tour Nocturno' },
+      { img: USER_PHOTOS.cocodriloCria, category: 'nocturno', caption: 'Cría de cocodrilo en la orilla durante la noche' },
+      { img: USER_PHOTOS.serpienteVerde, category: 'nocturno', caption: 'Serpiente verde arborícola en el recorrido nocturno' },
+      { img: USER_PHOTOS.serpienteRamaNoche, category: 'nocturno', caption: 'Serpiente nocturna entre las ramas de la selva' },
+      { img: USER_PHOTOS.coralillo, category: 'nocturno', caption: 'Serpiente coralillo en el suelo de la selva' },
+      { img: USER_PHOTOS.serpienteTronco, category: 'nocturno', caption: 'Serpiente camuflada en el tronco de un árbol' },
+      { img: USER_PHOTOS.serpienteRoca, category: 'nocturno', caption: 'Serpiente sobre roca caliza en la reserva' },
+      { img: USER_PHOTOS.serpiente, category: 'nocturno', caption: 'Serpiente en rama durante el recorrido nocturno' },
+      { img: USER_PHOTOS.gecko, category: 'nocturno', caption: 'Gecko nocturno en los senderos de la selva' },
+      { img: USER_PHOTOS.arana, category: 'nocturno', caption: 'Araña dorada de seda en su telaraña' },
+      { img: USER_PHOTOS.aranaNoche, category: 'nocturno', caption: 'Araña de seda dorada captada de noche' },
+      { img: USER_PHOTOS.aranaLoboMacro, category: 'nocturno', caption: 'Araña lobo captada de cerca en el recorrido nocturno' },
+      { img: USER_PHOTOS.aranaHojarasca, category: 'nocturno', caption: 'Araña en la hojarasca durante la expedición nocturna' }
+    ];
+
+    const faqData = [
+      { q: '¿Es seguro ver a los monos araña?', a: 'Sí. Los monos están en libertad y nuestros guías locales mantienen una distancia respetuosa para garantizar tu seguridad y su bienestar.' },
+      { q: '¿Necesito reservar con anticipación?', a: 'Puedes reservar el mismo día por WhatsApp o en línea para asegurar tu guía local y evitar filas en temporada alta.' },
+      { q: '¿Pueden participar niños en la tirolesa y el cenote?', a: 'Sí, contamos con equipo certificado y guías en todo momento. Si prefieres algo más tranquilo, el Paquete 1 es ideal para todas las edades.' },
+      { q: '¿Se permite usar protector solar o repelente?', a: 'Únicamente productos 100% biodegradables para proteger el agua del cenote y la laguna.' }
+    ];
+
+    let currentSlide = 0;
+    let slideTimer = null;
+    let pkgSlideTimers = [];
+    let currentLang = 'es';
+
+    function getSettings() {
+      try {
+        return JSON.parse(localStorage.getItem('pl_settings')) || {
+          wa: '529861172400',
+          tiktok: '@punta.laguna.yucatan',
+          youtube: 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc',
+          pin: '2026'
+        };
+      } catch {
+        return {
+          wa: '529861172400',
+          tiktok: '@punta.laguna.yucatan',
+          youtube: 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc',
+          pin: '2026'
+        };
+      }
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return 'NQ8zu_Ep3wE';
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : 'NQ8zu_Ep3wE';
+    }
+
+    function applySettings() {
+      const s = getSettings();
+      const waUrl = `https://wa.me/${s.wa}`;
+      const heroWa = document.getElementById('hero-wa-link');
+      const footerWa = document.getElementById('footer-wa-link');
+      const floatingWa = document.getElementById('floating-wa');
+      const tiktokHandle = document.getElementById('tiktok-handle-text');
+      const tiktokLink = document.getElementById('tiktok-profile-link');
+      const ytLink = document.getElementById('youtube-video-link');
+      const ytFallback = document.getElementById('youtube-fallback-link');
+      const ytThumb = document.getElementById('youtube-thumb-img');
+
+      if (heroWa) heroWa.href = waUrl;
+      if (footerWa) footerWa.href = waUrl;
+      if (floatingWa) floatingWa.href = waUrl;
+      if (tiktokHandle) tiktokHandle.textContent = s.tiktok;
+      if (tiktokLink) {
+        tiktokLink.href = `https://www.tiktok.com/${s.tiktok.startsWith('@') ? s.tiktok : '@' + s.tiktok}`;
+      }
+      const ytUrl = s.youtube || 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc';
+      const ytId = extractYouTubeId(ytUrl);
+      if (ytLink) ytLink.href = ytUrl;
+      if (ytFallback) ytFallback.href = ytUrl;
+      if (ytThumb) ytThumb.src = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+    }
+
+    function playYouTubeVideo() {
+      const s = getSettings();
+      const ytUrl = s.youtube || 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc';
+      const ytId = extractYouTubeId(ytUrl);
+      const wrapper = document.getElementById('youtube-player-wrapper');
+
+      if (window.location.protocol === 'file:') {
+        window.open(ytUrl, '_blank', 'noopener');
+        showToast('Abriendo video en YouTube (en hosting web se reproduce aquí mismo).');
+        return;
+      }
+
+      if (wrapper) {
+        wrapper.innerHTML = `<iframe class="absolute inset-0 w-full h-full border-0" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0" title="Último video de Reserva Natural de Punta Laguna" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      }
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tab}`)?.classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `admin-tab-btn px-4 py-2 rounded-full text-xs font-bold ${active ? 'bg-jungle-800 text-white' : 'bg-emerald-50 text-jungle-900'}`;
+      });
+    }
+
+    function renderAdminData() {
+      const list = JSON.parse(localStorage.getItem('pl_reservations') || '[]');
+      document.getElementById('kpi-total').textContent = list.length;
+      document.getElementById('kpi-guests').textContent = list.reduce((sum, r) => sum + (Number(r.guests) || 0), 0);
+      const tbody = document.getElementById('admin-reservations-tbody');
+      if (!tbody) return;
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-emerald-900/60">Aún no hay reservaciones registradas.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((r, i) => `
+        <tr>
+          <td class="p-3 font-medium">${r.name}</td>
+          <td class="p-3">${r.pkg}</td>
+          <td class="p-3">${r.date}</td>
+          <td class="p-3">${r.guests}</td>
+          <td class="p-3">
+            <select onchange="updateReservationStatus(${i}, this.value)" class="px-2 py-1 rounded border text-xs bg-white">
+              <option ${r.status === 'Confirmada' ? 'selected' : ''}>Confirmada</option>
+              <option ${r.status === 'Completada' ? 'selected' : ''}>Completada</option>
+              <option ${r.status === 'Cancelada' ? 'selected' : ''}>Cancelada</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateReservationStatus(index, status) {
+      const list = JSON.parse(localStorage.getItem('pl_reservations') || '[]');
+      if (list[index]) {
+        list[index].status = status;
+        localStorage.setItem('pl_reservations', JSON.stringify(list));
+        showToast('Estado actualizado.');
+      }
+    }
+
+    function exportReservationsCSV() {
+      const list = JSON.parse(localStorage.getItem('pl_reservations') || '[]');
+      if (!list.length) return showToast('No hay reservaciones para exportar.');
+      const csv = ['Nombre,Telefono,Paquete,Fecha,Personas,Estado']
+        .concat(list.map(r => `"${r.name}","${r.phone}","${r.pkg}","${r.date}",${r.guests},"${r.status}"`))
+        .join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'reservas-punta-laguna.csv';
+      a.click();
+    }
+
+    function handleAdminMediaUpload(event, type) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        if (type === 'logo') {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 512;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+
+            let dataUrl = canvas.toDataURL('image/webp', 0.85);
+            if (!dataUrl.startsWith('data:image/webp')) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            }
+            try {
+              localStorage.setItem('pl_custom_logo', dataUrl);
+              applyLogos();
+              showToast('Logo oficial actualizado en toda la página.');
+            } catch {
+              document.querySelectorAll('.js-user-logo').forEach(el => { el.src = dataUrl; });
+              showToast('Logo aplicado en esta vista (es demasiado pesado para guardarlo en el navegador).');
+            }
+          };
+          img.onerror = () => showToast('No se pudo procesar la imagen seleccionada.');
+          img.src = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAdminMedia() {
+      localStorage.removeItem('pl_custom_logo');
+      applyLogos();
+      showToast('Emblema predeterminado restaurado.');
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      const s = getSettings();
+      const wa = document.getElementById('set-wa').value.replace(/\D/g, '') || s.wa;
+      const tiktok = document.getElementById('set-tiktok').value.trim() || s.tiktok;
+      const youtube = document.getElementById('set-youtube').value.trim() || s.youtube || 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc';
+      const newPin = document.getElementById('set-pin').value.trim();
+      localStorage.setItem('pl_settings', JSON.stringify({ wa, tiktok, youtube, pin: newPin || s.pin }));
+      applySettings();
+      renderSections();
+      showToast('Ajustes guardados correctamente.');
+    }
+
+    const i18n = {
+      es: {
+        nav_home: 'Inicio', nav_exp: 'Experiencias', nav_before: 'Antes de ir',
+        nav_gallery: 'Galería', nav_location: '¿Cómo llegar?', nav_faq: 'FAQ',
+        btn_book_now: 'Reservar Ahora',
+        hero_title: 'Vive la Selva Maya con Monos Araña en Libertad',
+        hero_subtitle: 'Caminata con guías locales, ceremonia maya de purificación, canoa, tirolesa de 250 m sobre la laguna, cenote con rappel de 12 m y tour nocturno en Yucatán.',
+        hero_cta_book: 'Reservar mi Experiencia',
+        hero_cta_exp: 'Ver Experiencias',
+        stat_zip: 'Tirolesa sobre la laguna', stat_rappel: 'Descenso rappel al cenote',
+        stat_cenote: 'Diámetro del cenote', stat_rating: '84 reseñas en Google',
+        exp_eyebrow: 'Nuestros Paquetes Oficiales', exp_title: 'Elige tu Aventura en Punta Laguna',
+        exp_sub: 'Guías locales comunitarios certificados. Reserva directa sin intermediarios.'
+      },
+      en: {
+        nav_home: 'Home', nav_exp: 'Experiences', nav_before: 'Before you go',
+        nav_gallery: 'Gallery', nav_location: 'How to get here', nav_faq: 'FAQ',
+        btn_book_now: 'Book Now',
+        hero_title: 'Experience the Mayan Jungle with Wild Spider Monkeys',
+        hero_subtitle: 'Guided jungle hike, Mayan purification ceremony, canoeing, 250 m zipline over the lagoon, cenote with 12 m rappel and night tour in Yucatán.',
+        hero_cta_book: 'Book My Experience',
+        hero_cta_exp: 'View Experiences',
+        stat_zip: 'Zipline over the lagoon', stat_rappel: 'Cenote rappel descent',
+        stat_cenote: 'Cenote diameter', stat_rating: '84 Google reviews',
+        exp_eyebrow: 'Official Packages', exp_title: 'Choose Your Punta Laguna Adventure',
+        exp_sub: 'Certified local community guides. Direct booking with no middlemen.'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      showToast(currentLang === 'es' ? 'Idioma: Español' : 'Language: English');
+    }
+
+    const DEFAULT_USER_LOGO = 'logo.png';
+
+    function applyLogos() {
+      const customLogo = localStorage.getItem('pl_custom_logo');
+      const src = customLogo || DEFAULT_USER_LOGO;
+      document.querySelectorAll('.js-user-logo').forEach(img => {
+        img.src = src;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = LOGO_CLEAN_SVG;
+        };
+      });
+    }
+    window.applyLogos = applyLogos;
+
+    function initHeroCarousel() {
+      const container = document.getElementById('hero-carousel');
+      const dotsContainer = document.getElementById('hero-dots');
+      if (!container || !dotsContainer) return;
+
+      container.innerHTML = heroSlidesData.map((s, i) => `
+        <div class="hero-slide ${i === 0 ? 'active' : ''}" style="background-image: url('${s.img}');"></div>
+      `).join('');
+
+      dotsContainer.innerHTML = heroSlidesData.map((_, i) => `
+        <button onclick="goToHeroSlide(${i})" aria-label="Slide ${i + 1}" class="hero-dot h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-7 bg-maya-400' : 'w-2 bg-white/60 hover:bg-white'}"></button>
+      `).join('');
+
+      updateHeroSlide();
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => changeHeroSlide(1), 5500);
+    }
+
+    function updateHeroSlide() {
+      const slides = document.querySelectorAll('#hero-carousel .hero-slide');
+      const dots = document.querySelectorAll('#hero-dots .hero-dot');
+      const caption = document.getElementById('hero-caption');
+
+      slides.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
+      dots.forEach((el, i) => {
+        el.className = `hero-dot h-2 rounded-full transition-all duration-300 ${i === currentSlide ? 'w-7 bg-maya-400' : 'w-2 bg-white/60 hover:bg-white'}`;
+      });
+      if (caption && heroSlidesData[currentSlide]) {
+        caption.textContent = heroSlidesData[currentSlide].caption;
+      }
+    }
+
+    function changeHeroSlide(dir) {
+      currentSlide = (currentSlide + dir + heroSlidesData.length) % heroSlidesData.length;
+      updateHeroSlide();
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => changeHeroSlide(1), 5500);
+    }
+
+    function goToHeroSlide(index) {
+      currentSlide = index;
+      updateHeroSlide();
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => changeHeroSlide(1), 5500);
+    }
+
+    function renderExperiences() {
+      const grid = document.getElementById('experiences-grid');
+      const select = document.getElementById('bk-package');
+
+      pkgSlideTimers.forEach(t => clearInterval(t));
+      pkgSlideTimers = [];
+
+      if (grid) {
+        grid.innerHTML = packagesData.map((pkg, pIdx) => {
+          const imgs = pkg.imgs && pkg.imgs.length ? pkg.imgs : [pkg.img];
+          return `
+          <div class="${pkg.featured ? 'featured-glow shadow-2xl' : 'rounded-3xl border border-emerald-900/10 shadow-lg'} tilt-card reveal flex flex-col">
+            <div class="bg-white rounded-[21px] overflow-hidden flex flex-col h-full">
+              <div class="relative h-52 overflow-hidden bg-jungle-900" data-pkg-carousel="${pIdx}">
+                ${imgs.map((src, i) => `
+                  <img src="${src}" alt="${pkg.name} - foto ${i + 1}" loading="lazy" class="pkg-slide-${pIdx} absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === 0 ? 'opacity-100' : 'opacity-0'}" />
+                `).join('')}
+                <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent pointer-events-none"></div>
+                <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[11px] font-bold ${pkg.featured ? 'bg-maya-400 text-jungle-950' : 'bg-jungle-900/85 text-white'} shadow">${pkg.badge}</span>
+                <span class="absolute bottom-3 right-3 z-10 px-3 py-1 rounded-full glass-pill text-white text-xs font-semibold">${pkg.duration}</span>
+                ${imgs.length > 1 ? `
+                  <div class="absolute bottom-3 left-3 z-10 flex items-center gap-1.5">
+                    ${imgs.map((_, i) => `
+                      <button type="button" onclick="setPkgSlide(${pIdx}, ${i})" aria-label="Ver foto ${i + 1}" class="pkg-dot-${pIdx} h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-4 bg-maya-400' : 'w-1.5 bg-white/60 hover:bg-white'}"></button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <h3 class="font-serif text-xl font-bold text-jungle-900">${pkg.name}</h3>
+                <p class="text-sm text-emerald-900/75 mt-2 leading-relaxed flex-1">${pkg.desc}</p>
+                <button onclick="openBookingModal('${pkg.id}')" class="mt-6 w-full py-3.5 rounded-xl font-extrabold text-sm transition btn-shimmer ${pkg.featured ? 'bg-gradient-to-r from-maya-400 to-maya-500 text-jungle-950 shadow-md' : 'bg-jungle-800 hover:bg-jungle-900 text-white'}">
+                  Reservar este paquete
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        }).join('');
+
+        packagesData.forEach((pkg, pIdx) => {
+          const imgs = pkg.imgs && pkg.imgs.length ? pkg.imgs : [pkg.img];
+          if (imgs.length <= 1) return;
+          let activeIdx = 0;
+          const timer = setInterval(() => {
+            activeIdx = (activeIdx + 1) % imgs.length;
+            setPkgSlide(pIdx, activeIdx);
+          }, 3600 + pIdx * 500);
+          pkgSlideTimers.push(timer);
+        });
+      }
+      if (select) {
+        select.innerHTML = packagesData.map(pkg => `<option value="${pkg.id}">${pkg.name} (${pkg.duration})</option>`).join('');
+      }
+    }
+
+    function setPkgSlide(pIdx, imgIdx) {
+      const slides = document.querySelectorAll(`.pkg-slide-${pIdx}`);
+      const dots = document.querySelectorAll(`.pkg-dot-${pIdx}`);
+      slides.forEach((el, i) => {
+        el.classList.toggle('opacity-100', i === imgIdx);
+        el.classList.toggle('opacity-0', i !== imgIdx);
+      });
+      dots.forEach((el, i) => {
+        el.className = `pkg-dot-${pIdx} h-1.5 rounded-full transition-all duration-300 ${i === imgIdx ? 'w-4 bg-maya-400' : 'w-1.5 bg-white/60 hover:bg-white'}`;
+      });
+    }
+
+    function filterGallery(cat) {
+      activeGalleryCategory = cat;
+      renderGallery();
+    }
+
+    function toggleGalleryVisibility() {
+      const content = document.getElementById('gallery-content');
+      const btn = document.getElementById('gallery-toggle-btn');
+      const text = document.getElementById('gallery-toggle-text');
+      const icon = document.getElementById('gallery-toggle-icon');
+      if (!content) return;
+      const isHidden = content.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+      if (text) text.textContent = isHidden ? 'Mostrar galería' : 'Minimizar galería';
+      if (icon) icon.classList.toggle('rotate-180', isHidden);
+    }
+
+    function renderGallery() {
+      const filtersEl = document.getElementById('gallery-filters');
+      const galleryGrid = document.getElementById('gallery-grid');
+
+      if (filtersEl) {
+        filtersEl.innerHTML = galleryCategories.map(cat => {
+          const count = cat.id === 'todas'
+            ? galleryData.length
+            : galleryData.filter(g => g.category === cat.id).length;
+          const active = cat.id === activeGalleryCategory;
+          return `
+            <button type="button" onclick="filterGallery('${cat.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${active ? 'bg-jungle-800 text-white shadow-md' : 'bg-white text-jungle-900 border border-emerald-900/15 hover:bg-emerald-50'}">
+              ${cat.label} <span class="ml-1 opacity-75">(${count})</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (galleryGrid) {
+        const items = activeGalleryCategory === 'todas'
+          ? galleryData
+          : galleryData.filter(g => g.category === activeGalleryCategory);
+
+        galleryGrid.innerHTML = items.map(g => `
+          <button type="button" onclick="openLightbox('${g.img}', '${g.caption.replace(/'/g, "\\'")}')" class="group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md bg-jungle-900 focus:outline-none">
+            <img src="${g.img}" alt="${g.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3 sm:p-4">
+              <span class="text-white text-xs sm:text-sm font-medium text-left">${g.caption}</span>
+            </div>
+          </button>
+        `).join('');
+      }
+    }
+
+    function renderSections() {
+      renderGallery();
+
+      const faqList = document.getElementById('faq-list');
+      if (faqList) {
+        faqList.innerHTML = faqData.map(item => `
+          <details class="group bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-emerald-900/10">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-jungle-900 text-sm sm:text-base">
+              <span>${item.q}</span>
+              <span class="text-emerald-700 text-xl transition group-open:rotate-45 shrink-0">+</span>
+            </summary>
+            <p class="text-sm text-emerald-900/75 mt-3 leading-relaxed">${item.a}</p>
+          </details>
+        `).join('');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    }
+
+    function openBookingModal(pkgId) {
+      const modal = document.getElementById('booking-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const select = document.getElementById('bk-package');
+      if (select && pkgId) select.value = pkgId;
+      const dateInput = document.getElementById('bk-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const s = getSettings();
+      const name = document.getElementById('bk-name').value.trim();
+      const phone = document.getElementById('bk-phone').value.trim();
+      const guests = Number(document.getElementById('bk-guests').value) || 1;
+      const date = document.getElementById('bk-date').value;
+      const pkgId = document.getElementById('bk-package').value;
+      const pkgObj = packagesData.find(p => p.id === pkgId);
+      const pkgName = pkgObj ? pkgObj.name : pkgId;
+
+      const list = JSON.parse(localStorage.getItem('pl_reservations') || '[]');
+      list.unshift({ name, phone, pkg: pkgName, date, guests, status: 'Confirmada' });
+      localStorage.setItem('pl_reservations', JSON.stringify(list));
+
+      const msg = encodeURIComponent(
+        `¡Hola! Quiero confirmar mi reserva en Punta Laguna:\n• Nombre: ${name}\n• Teléfono: ${phone}\n• Paquete: ${pkgName}\n• Fecha: ${date}\n• Personas: ${guests}`
+      );
+      closeBookingModal();
+      showToast('¡Reserva registrada! Abriendo WhatsApp...');
+      window.open(`https://wa.me/${s.wa}?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function openLightbox(src, caption) {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      if (!box || !img) return;
+      img.src = src;
+      if (cap) cap.textContent = caption || '';
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const box = document.getElementById('lightbox');
+      if (!box) return;
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('admin-login-view')?.classList.remove('hidden');
+      document.getElementById('admin-panel-view')?.classList.add('hidden');
+      const pinInput = document.getElementById('admin-pin-input');
+      if (pinInput) pinInput.value = '';
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function loginAdmin() {
+      const s = getSettings();
+      const input = document.getElementById('admin-pin-input')?.value.trim();
+      if (input === (s.pin || '2026')) {
+        document.getElementById('admin-login-view')?.classList.add('hidden');
+        document.getElementById('admin-panel-view')?.classList.remove('hidden');
+        document.getElementById('set-wa').value = s.wa || '';
+        document.getElementById('set-tiktok').value = s.tiktok || '';
+        document.getElementById('set-youtube').value = s.youtube || '';
+        renderAdminData();
+        switchAdminTab('resumen');
+      } else {
+        showToast('PIN incorrecto.');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    function initModernInteractions() {
+      const bar = document.getElementById('scroll-progress');
+      const heroCarousel = document.getElementById('hero-carousel');
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            if (bar) bar.style.width = pct + '%';
+
+            if (heroCarousel && scrollTop < window.innerHeight * 1.2) {
+              heroCarousel.style.transform = `translate3d(0, ${(scrollTop * 0.28).toFixed(1)}px, 0)`;
+            }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+
+        const cursorGlow = document.getElementById('cursor-glow');
+        let lastSpark = 0;
+        document.addEventListener('mousemove', e => {
+          if (cursorGlow) {
+            cursorGlow.style.opacity = '1';
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+          }
+          const now = Date.now();
+          if (now - lastSpark > 55) {
+            lastSpark = now;
+            const spark = document.createElement('span');
+            spark.className = 'cursor-spark';
+            spark.style.left = `${e.clientX}px`;
+            spark.style.top = `${e.clientY}px`;
+            document.body.appendChild(spark);
+            setTimeout(() => spark.remove(), 650);
+          }
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => {
+          if (cursorGlow) cursorGlow.style.opacity = '0';
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLogos();
+      applySettings();
+      initHeroCarousel();
+      renderExperiences();
+      renderSections();
+      initScrollReveal();
+      initModernInteractions();
+
+      const bar = document.getElementById('splash-bar');
+      requestAnimationFrame(() => { if (bar) bar.style.width = '100%'; });
+      setTimeout(() => {
+        document.getElementById('splash-screen')?.classList.add('hide');
+      }, 950);
+    });
+  </script>
+  <script async src="https://www.tiktok.com/embed.js"></script>
+</body>
+</html>
