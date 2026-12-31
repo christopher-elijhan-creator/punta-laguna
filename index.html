@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reserva Natural de Punta Laguna — Otoch Ma'ax Yetel Kooh</title>
+  <title>Punta Laguna Yucatán — Reserva Natural del Mono Araña y el Mono Aullador</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -202,9 +202,9 @@
   <!-- ===== SPLASH SCREEN ===== -->
   <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-jungle-900 via-jungle-800 to-emerald-900 text-white px-6">
     <div class="w-24 h-24 rounded-full bg-white p-1.5 shadow-2xl border-2 border-maya-400 mb-5 flex items-center justify-center overflow-hidden">
-      <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+      <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna Yucatán" />
     </div>
-    <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-center">Reserva Natural de Punta Laguna</h1>
+    <h1 class="font-serif text-xl sm:text-3xl font-bold tracking-wide text-center max-w-2xl">Punta Laguna Yucatán Reserva Natural del Mono Araña y el Mono Aullador</h1>
     <p class="text-maya-400 text-xs sm:text-sm tracking-[0.22em] uppercase mt-1.5 font-semibold">Otoch Ma'ax Yetel Kooh</p>
     <div class="w-48 h-1 bg-white/20 rounded-full overflow-hidden mt-6">
       <div id="splash-bar" class="h-full bg-gradient-to-r from-maya-400 to-emerald-400 rounded-full w-0 transition-all duration-700 ease-out"></div>
@@ -215,17 +215,17 @@
   <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/10 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
-        <a href="#inicio" class="flex items-center gap-3 group shrink-0">
-          <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-maya-400 shadow-md overflow-hidden shrink-0">
-            <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+        <a href="#inicio" class="flex items-center gap-3 group shrink-0 max-w-[65%] sm:max-w-none">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white p-0.5 border-2 border-maya-400 shadow-md overflow-hidden shrink-0">
+            <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna Yucatán" />
           </div>
           <div class="leading-tight">
-            <span class="block font-serif text-white font-bold text-sm sm:text-base lg:text-lg tracking-tight">Reserva Natural de Punta Laguna</span>
-            <span class="block text-maya-400 text-[10px] sm:text-xs tracking-[0.18em] uppercase font-semibold">Otoch Ma'ax Yetel Kooh</span>
+            <span class="block font-serif text-white font-bold text-xs sm:text-sm lg:text-base tracking-tight">Punta Laguna Yucatán Reserva Natural del Mono Araña y el Mono Aullador</span>
+            <span class="block text-maya-400 text-[9px] sm:text-xs tracking-[0.16em] uppercase font-semibold">Otoch Ma'ax Yetel Kooh</span>
           </div>
         </a>
 
-        <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-emerald-50">
+        <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-emerald-50">
           <a href="#inicio" class="hover:text-maya-400 transition" data-i18n="nav_home">Inicio</a>
           <a href="#experiencias" class="hover:text-maya-400 transition" data-i18n="nav_exp">Experiencias</a>
           <a href="#antes-de-tu-visita" class="hover:text-maya-400 transition" data-i18n="nav_before">Antes de ir</a>
@@ -235,9 +235,12 @@
         </nav>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition" title="Cambiar idioma">
-            ES / EN
-          </button>
+          <select id="lang-select" onchange="setLanguage(this.value)" aria-label="Idioma / Language" class="px-2.5 py-1.5 rounded-full border border-white/25 bg-jungle-900 text-white text-xs font-bold hover:bg-jungle-800 transition outline-none cursor-pointer">
+            <option value="es" class="bg-jungle-900 text-white">ES</option>
+            <option value="en" class="bg-jungle-900 text-white">EN</option>
+            <option value="fr" class="bg-jungle-900 text-white">FR</option>
+            <option value="de" class="bg-jungle-900 text-white">DE</option>
+          </select>
           <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-maya-400 to-maya-500 text-jungle-950 font-bold text-xs sm:text-sm shadow-lg hover:brightness-105 transition btn-shimmer">
             <span data-i18n="btn_book_now">Reservar Ahora</span>
           </button>
@@ -306,7 +309,7 @@
           <a href="#experiencias" class="inline-flex items-center gap-2 px-6 py-4 rounded-full glass-pill text-white font-bold text-sm sm:text-base hover:bg-white/20 transition btn-shimmer" data-i18n="hero_cta_exp">
             Ver Experiencias
           </a>
-          <a id="hero-wa-link" href="https://wa.me/529861172400" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-4 rounded-full glass-pill border-emerald-400/40 text-white font-bold text-sm sm:text-base hover:bg-emerald-600/40 transition">
+          <a id="hero-wa-link" href="https://wa.me/529851142212" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-4 rounded-full glass-pill border-emerald-400/40 text-white font-bold text-sm sm:text-base hover:bg-emerald-600/40 transition">
             <span data-i18n="hero_cta_wa">WhatsApp Directo</span>
           </a>
         </div>
@@ -352,7 +355,7 @@
   <section id="experiencias" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="text-center max-w-2xl mx-auto mb-14 reveal">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700" data-i18n="exp_eyebrow">Nuestros Paquetes Oficiales</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="exp_title">Elige tu Aventura en Punta Laguna</h2>
+      <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="exp_title">Elige tu Aventura en Punta Laguna Yucatán</h2>
       <p class="text-emerald-900/75 mt-3 text-sm sm:text-base" data-i18n="exp_sub">Guías locales comunitarios certificados. Reserva directa sin intermediarios.</p>
     </div>
 
@@ -363,7 +366,7 @@
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div class="group relative h-[380px] sm:h-[420px] rounded-3xl overflow-hidden shadow-xl border border-emerald-900/10 tilt-card reveal bg-jungle-900">
-        <img src="foto (1).jpg" onerror="if(!this.dataset.alt){this.dataset.alt=1;this.src='foto (1)_2.jpg';}" alt="Mono araña de Yucatán en libertad" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+        <img src="foto (1).jpg" onerror="if(!this.dataset.alt){this.dataset.alt=1;this.src='foto (1)_2.jpg';}" alt="Mono araña y fauna en Punta Laguna Yucatán" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/90 via-jungle-950/30 to-transparent"></div>
         <div class="absolute bottom-6 inset-x-6 text-white">
           <span class="inline-block px-3 py-1 rounded-full glass-pill text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-3" data-i18n="dual1_badge">Naturaleza &amp; Biodiversidad</span>
@@ -400,7 +403,7 @@
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/10 reveal">
         <div class="text-3xl mb-3">🕗</div>
         <h3 class="font-bold text-jungle-900 mb-1" data-i18n="before1_title">Horario de la Reserva</h3>
-        <p class="text-sm text-emerald-900/75" data-i18n-html="before1_desc">Abierto todos los días de <strong>8:00 AM a 5:00 PM</strong> (hora local de Quintana Roo, CST).</p>
+        <p class="text-sm text-emerald-900/75" data-i18n-html="before1_desc">Abierto todos los días de <strong>7:00 AM a 5:00 PM</strong> (hora local).</p>
       </div>
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/10 reveal">
         <div class="text-3xl mb-3">🌿</div>
@@ -413,9 +416,9 @@
         <p class="text-sm text-emerald-900/75" data-i18n="before3_desc">Aceptamos efectivo en pesos mexicanos (MXN) y reservas el mismo día según disponibilidad.</p>
       </div>
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/10 reveal">
-        <div class="text-3xl mb-3">🎫</div>
-        <h3 class="font-bold text-jungle-900 mb-1" data-i18n="before4_title">Ticket Digital</h3>
-        <p class="text-sm text-emerald-900/75" data-i18n="before4_desc">Al reservar recibes tu folio por WhatsApp para presentarlo directamente en la entrada.</p>
+        <div class="text-3xl mb-3">💬</div>
+        <h3 class="font-bold text-jungle-900 mb-1" data-i18n="before4_title">Reserva por WhatsApp</h3>
+        <p class="text-sm text-emerald-900/75" data-i18n="before4_desc">Elige cualquiera de nuestros 2 números y confirma tu visita directo con José Guadalupe.</p>
       </div>
     </div>
   </section>
@@ -451,7 +454,7 @@
       <div>
         <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-red-600" data-i18n="yt_eyebrow">YouTube Oficial</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="yt_title">Nuestro Último Video</h2>
-        <p class="text-emerald-900/75 mt-2 text-sm sm:text-base" data-i18n="yt_sub">Conoce la experiencia real en Punta Laguna desde nuestro canal de YouTube.</p>
+        <p class="text-emerald-900/75 mt-2 text-sm sm:text-base" data-i18n="yt_sub">Conoce la experiencia real en Punta Laguna Yucatán desde nuestro canal de YouTube.</p>
       </div>
       <a id="youtube-video-link" href="https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition shrink-0 shadow-lg btn-shimmer">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -479,7 +482,7 @@
   <section id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="text-center max-w-2xl mx-auto mb-8 reveal">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700" data-i18n="gal_eyebrow">Fotografías Reales</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="gal_title">Galería de Punta Laguna</h2>
+      <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="gal_title">Galería de Punta Laguna Yucatán</h2>
       <button type="button" id="gallery-toggle-btn" onclick="toggleGalleryVisibility()" aria-expanded="false" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-emerald-900/15 text-jungle-900 font-bold text-xs sm:text-sm shadow-sm hover:bg-emerald-50 transition">
         <span id="gallery-toggle-text">Mostrar galería</span>
         <svg id="gallery-toggle-icon" class="w-4 h-4 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
@@ -496,7 +499,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
       <div class="reveal">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700" data-i18n="loc_eyebrow">Ubicación</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="loc_title">¿Cómo llegar a Punta Laguna?</h2>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jungle-900 mt-2" data-i18n="loc_title">¿Cómo llegar a Punta Laguna Yucatán?</h2>
         <p class="text-emerald-900/75 mt-3 text-sm sm:text-base leading-relaxed" data-i18n="loc_sub">
           Estamos ubicados sobre la carretera Nuevo Xcan – Cobá, en el corazón de la selva maya entre Yucatán y Quintana Roo.
         </p>
@@ -550,10 +553,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
       <div class="flex items-center gap-4">
         <div class="w-14 h-14 rounded-full bg-white p-1 border-2 border-maya-400 overflow-hidden shrink-0">
-          <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna" />
+          <img src="logo.jpeg" class="js-user-logo w-full h-full object-contain rounded-full" alt="Logo Punta Laguna Yucatán" />
         </div>
         <div>
-          <div class="font-serif font-bold text-white text-lg">Reserva Natural de Punta Laguna</div>
+          <div class="font-serif font-bold text-white text-base sm:text-lg max-w-md">Punta Laguna Yucatán Reserva Natural del Mono Araña y el Mono Aullador</div>
           <div class="text-maya-400 text-xs tracking-[0.18em] uppercase font-semibold">Otoch Ma'ax Yetel Kooh</div>
         </div>
       </div>
@@ -562,18 +565,18 @@
         <a href="#experiencias" class="hover:text-maya-400 transition" data-i18n="nav_exp">Experiencias</a>
         <a href="#galeria" class="hover:text-maya-400 transition" data-i18n="nav_gallery">Galería</a>
         <a href="#como-llegar" class="hover:text-maya-400 transition" data-i18n="nav_location">¿Cómo llegar?</a>
-        <a id="footer-wa-link" href="https://wa.me/529861172400" target="_blank" rel="noopener" class="hover:text-maya-400 transition">WhatsApp</a>
+        <a id="footer-wa-link" href="https://wa.me/529851142212" target="_blank" rel="noopener" class="hover:text-maya-400 transition">WhatsApp</a>
         <button onclick="openAdminModal()" class="text-emerald-300/70 hover:text-maya-400 font-semibold transition flex items-center gap-1">
           🔒 Admin
         </button>
       </div>
 
-      <div class="text-xs text-emerald-200/60">© 2026 Reserva Natural de Punta Laguna</div>
+      <div class="text-xs text-emerald-200/60">© 2026 Punta Laguna Yucatán Reserva Natural del Mono Araña y el Mono Aullador</div>
     </div>
   </footer>
 
   <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
-  <a id="floating-wa" href="https://wa.me/529861172400" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition hover:scale-110 animate-float-slow">
+  <a id="floating-wa" href="https://wa.me/529851142212" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition hover:scale-110 animate-float-slow">
     <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m4.52 10.6c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29"/></svg>
   </a>
 
@@ -582,7 +585,7 @@
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-emerald-50 text-jungle-900 hover:bg-emerald-100 flex items-center justify-center font-bold">✕</button>
       <h3 class="font-serif text-2xl font-extrabold text-jungle-900" data-i18n="bk_title">Reserva tu visita</h3>
-      <p class="text-sm text-emerald-900/70 mt-1" data-i18n="bk_sub">Se registra al instante y se abre tu confirmación en WhatsApp.</p>
+      <p class="text-sm text-emerald-900/70 mt-1" data-i18n="bk_sub">Envía tu reserva directo al WhatsApp de José Guadalupe.</p>
 
       <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4 mt-6">
         <div>
@@ -609,8 +612,15 @@
             <select id="bk-package" required class="w-full px-4 py-3 rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-white"></select>
           </div>
         </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-jungle-900 mb-1" data-i18n="bk_wa_choice_label">WhatsApp de reservas (José Guadalupe)</label>
+          <select id="bk-wa-target" required class="w-full px-4 py-3 rounded-xl border border-emerald-900/20 focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-white">
+            <option value="529851142212">Opción 1: 985 114 2212 — José Guadalupe</option>
+            <option value="529984045752">Opción 2: 998 404 5752 — José Guadalupe</option>
+          </select>
+        </div>
         <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-jungle-800 hover:brightness-110 text-white font-extrabold text-sm shadow-lg transition btn-shimmer" data-i18n="bk_submit">
-          Confirmar y enviar por WhatsApp
+          Enviar por WhatsApp
         </button>
       </form>
     </div>
@@ -642,7 +652,7 @@
       <div id="admin-panel-view" class="hidden">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-900/10 pb-4 mb-6">
           <div>
-            <h3 class="font-serif text-2xl font-extrabold text-jungle-900">Panel de Control — Punta Laguna</h3>
+            <h3 class="font-serif text-2xl font-extrabold text-jungle-900">Panel de Control — Punta Laguna Yucatán</h3>
             <p class="text-xs text-emerald-700 font-medium">Gestión privada de reservas, precios, logo y contacto.</p>
           </div>
           <div class="flex flex-wrap gap-2 text-xs font-bold">
@@ -711,7 +721,7 @@
           <form onsubmit="saveAdminSettings(event)" class="space-y-4 max-w-md">
             <div>
               <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">WhatsApp Oficial (solo dígitos con lada)</label>
-              <input id="set-wa" type="text" placeholder="529861172400" class="w-full px-4 py-2.5 rounded-xl border border-emerald-900/20 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="set-wa" type="text" placeholder="529851142212" class="w-full px-4 py-2.5 rounded-xl border border-emerald-900/20 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-jungle-900 mb-1">Usuario de TikTok</label>
@@ -805,9 +815,9 @@
     };
 
     const heroSlidesData = [
-      { img: USER_PHOTOS.muelle, caption: '1 / 5 · Muelle y laguna cristalina de Punta Laguna' },
+      { img: USER_PHOTOS.muelle, caption: '1 / 5 · Muelle y laguna cristalina de Punta Laguna Yucatán' },
       { img: USER_PHOTOS.tirolesa, caption: '2 / 5 · Tirolesa de 250 m sobre la laguna' },
-      { img: USER_PHOTOS.monoArana, caption: '3 / 5 · Mono araña en libertad en Punta Laguna' },
+      { img: USER_PHOTOS.monoArana, caption: '3 / 5 · Mono araña en libertad en Punta Laguna Yucatán' },
       { img: USER_PHOTOS.monoAulladorHojas, caption: '4 / 5 · Mono aullador negro en su hábitat natural' },
       { img: USER_PHOTOS.monosFamilia, caption: '5 / 5 · Familia de monos araña en la selva maya' }
     ];
@@ -815,7 +825,7 @@
     const packagesData = [
       {
         id: 'pkg1',
-        name: 'Paquete 1 · Caminata con Monos',
+        name: 'Paquete 1 · Caminata en la selva ver monos',
         duration: '1 hora',
         badge: 'Ideal para familias',
         featured: false,
@@ -828,11 +838,11 @@
           USER_PHOTOS.monoCola,
           USER_PHOTOS.monoRama
         ],
-        desc: 'Caminata guiada en la selva maya para observar monos araña y monos aulladores en su hábitat natural con guía local certificado.'
+        desc: 'Caminata en la selva para ver monos. Para entrar a ver los monos se necesita ir con un guía local (no incluye). El tour dura 1 hora.'
       },
       {
         id: 'pkg2',
-        name: 'Paquete 2 · Aventura Completa',
+        name: 'Paquete 2 · Paquete Completo',
         duration: '2.5 horas',
         badge: '★ Más Popular',
         featured: true,
@@ -845,7 +855,7 @@
           USER_PHOTOS.ceremoniaMaya,
           USER_PHOTOS.altarMaya
         ],
-        desc: 'Caminata con monos, ceremonia maya de purificación, paseo en canoa por la laguna, tirolesa de 250 m y cenote con rappel de 12 m.'
+        desc: 'Incluye caminata para ver monos, ceremonia maya de purificación, canoa, tirolesa, cenote para nadar y guía incluido. El tour dura 2 horas y media.'
       },
       {
         id: 'pkg3',
@@ -948,14 +958,14 @@
     function getSettings() {
       try {
         return JSON.parse(localStorage.getItem('pl_settings')) || {
-          wa: '529861172400',
+          wa: '529851142212',
           tiktok: '@punta.laguna.yucatan',
           youtube: 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc',
           pin: '2026'
         };
       } catch {
         return {
-          wa: '529861172400',
+          wa: '529851142212',
           tiktok: '@punta.laguna.yucatan',
           youtube: 'https://youtu.be/NQ8zu_Ep3wE?si=UsoOGYCleQCWCvNc',
           pin: '2026'
@@ -1008,7 +1018,7 @@
       }
 
       if (wrapper) {
-        wrapper.innerHTML = `<iframe class="absolute inset-0 w-full h-full border-0" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0" title="Último video de Reserva Natural de Punta Laguna" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+        wrapper.innerHTML = `<iframe class="absolute inset-0 w-full h-full border-0" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0" title="Último video de Reserva Natural de Punta Laguna Yucatán" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
       }
     }
 
@@ -1134,13 +1144,13 @@
         nav_gallery: 'Galería', nav_location: '¿Cómo llegar?', nav_faq: 'FAQ',
         btn_book_now: 'Reservar Ahora',
         hero_title: 'Vive la Selva Maya con Monos Araña en Libertad',
-        hero_subtitle: 'Caminata con guías locales, ceremonia maya de purificación, canoa, tirolesa de 250 m sobre la laguna, cenote con rappel de 12 m y tour nocturno en Yucatán.',
+        hero_subtitle: 'Caminata con guías locales, ceremonia maya de purificación, canoa, tirolesa de 250 m sobre la laguna, cenote para nadar y tour nocturno en Yucatán.',
         hero_cta_book: 'Reservar mi Experiencia',
         hero_cta_exp: 'Ver Experiencias',
         hero_cta_wa: 'WhatsApp Directo',
         stat_zip: 'Tirolesa sobre la laguna', stat_rappel: 'Descenso rappel al cenote',
         stat_cenote: 'Diámetro del cenote', stat_rating: '84 reseñas en Google',
-        exp_eyebrow: 'Nuestros Paquetes Oficiales', exp_title: 'Elige tu Aventura en Punta Laguna',
+        exp_eyebrow: 'Nuestros Paquetes Oficiales', exp_title: 'Elige tu Aventura en Punta Laguna Yucatán',
         exp_sub: 'Guías locales comunitarios certificados. Reserva directa sin intermediarios.',
         pkg_book_btn: 'Reservar este paquete',
         dual1_badge: 'Naturaleza & Biodiversidad',
@@ -1149,34 +1159,34 @@
         dual1_btn: 'Reservar Caminata',
         dual2_badge: 'Aventura & Adrenalina',
         dual2_title: 'Tirolesa 250 m, Canoa y Cenote',
-        dual2_desc: 'Cruza la laguna en tirolesa y canoa, vive la ceremonia maya y desciende 12 m en rappel al cenote.',
+        dual2_desc: 'Cruza la laguna en tirolesa y canoa, vive la ceremonia maya y nada en el cenote.',
         dual2_btn: 'Reservar Aventura Completa',
         before_eyebrow: 'Información útil',
         before_title: 'Antes de tu visita',
         before1_title: 'Horario de la Reserva',
-        before1_desc: 'Abierto todos los días de <strong>8:00 AM a 5:00 PM</strong> (hora local de Quintana Roo, CST).',
+        before1_desc: 'Abierto todos los días de <strong>7:00 AM a 5:00 PM</strong> (hora local).',
         before2_title: 'Qué traer',
         before2_desc: 'Ropa cómoda, calzado cerrado, traje de baño, toalla y repelente <strong>biodegradable</strong>.',
         before3_title: 'Pagos flexibles',
         before3_desc: 'Aceptamos efectivo en pesos mexicanos (MXN) y reservas el mismo día según disponibilidad.',
-        before4_title: 'Ticket Digital',
-        before4_desc: 'Al reservar recibes tu folio por WhatsApp para presentarlo directamente en la entrada.',
+        before4_title: 'Reserva por WhatsApp',
+        before4_desc: 'Elige cualquiera de nuestros 2 números y confirma tu visita directo con José Guadalupe.',
         tt_eyebrow: 'TikTok Oficial',
         tt_follow: 'Síguenos en',
         tt_sub: 'Avistamientos diarios de monos araña, saltos en tirolesa y recorridos en el cenote.',
         tt_btn: 'Ver perfil en TikTok',
         yt_eyebrow: 'YouTube Oficial',
         yt_title: 'Nuestro Último Video',
-        yt_sub: 'Conoce la experiencia real en Punta Laguna desde nuestro canal de YouTube.',
+        yt_sub: 'Conoce la experiencia real en Punta Laguna Yucatán desde nuestro canal de YouTube.',
         yt_btn: 'Ver en YouTube',
         yt_play_hint: 'Haz clic para reproducir el video',
         yt_fallback: 'O ábrelo directamente en YouTube ↗',
         gal_eyebrow: 'Fotografías Reales',
-        gal_title: 'Galería de Punta Laguna',
+        gal_title: 'Galería de Punta Laguna Yucatán',
         gal_show: 'Mostrar galería',
         gal_hide: 'Minimizar galería',
         loc_eyebrow: 'Ubicación',
-        loc_title: '¿Cómo llegar a Punta Laguna?',
+        loc_title: '¿Cómo llegar a Punta Laguna Yucatán?',
         loc_sub: 'Estamos ubicados sobre la carretera Nuevo Xcan – Cobá, en el corazón de la selva maya entre Yucatán y Quintana Roo.',
         loc_from_coba: 'Desde Cobá',
         loc_from_tulum: 'Desde Tulum',
@@ -1186,26 +1196,27 @@
         faq_eyebrow: 'Dudas frecuentes',
         faq_title: 'Preguntas Frecuentes',
         bk_title: 'Reserva tu visita',
-        bk_sub: 'Se registra al instante y se abre tu confirmación en WhatsApp.',
+        bk_sub: 'Envía tu reserva directo al WhatsApp de José Guadalupe.',
         bk_name_label: 'Nombre completo',
         bk_phone_label: 'Teléfono / WhatsApp',
         bk_guests_label: 'Personas',
         bk_date_label: 'Fecha',
         bk_pkg_label: 'Paquete',
-        bk_submit: 'Confirmar y enviar por WhatsApp'
+        bk_wa_choice_label: 'WhatsApp de reservas (José Guadalupe)',
+        bk_submit: 'Enviar por WhatsApp'
       },
       en: {
         nav_home: 'Home', nav_exp: 'Experiences', nav_before: 'Before you go',
         nav_gallery: 'Gallery', nav_location: 'How to get here', nav_faq: 'FAQ',
         btn_book_now: 'Book Now',
         hero_title: 'Experience the Mayan Jungle with Wild Spider Monkeys',
-        hero_subtitle: 'Guided jungle hike, Mayan purification ceremony, canoeing, 250 m zipline over the lagoon, cenote with 12 m rappel and night tour in Yucatán.',
+        hero_subtitle: 'Guided jungle hike, Mayan purification ceremony, canoeing, 250 m zipline over the lagoon, cenote for swimming and night tour in Yucatán.',
         hero_cta_book: 'Book My Experience',
         hero_cta_exp: 'View Experiences',
         hero_cta_wa: 'Direct WhatsApp',
         stat_zip: 'Zipline over the lagoon', stat_rappel: 'Cenote rappel descent',
         stat_cenote: 'Cenote diameter', stat_rating: '84 Google reviews',
-        exp_eyebrow: 'Official Packages', exp_title: 'Choose Your Punta Laguna Adventure',
+        exp_eyebrow: 'Official Packages', exp_title: 'Choose Your Punta Laguna Yucatán Adventure',
         exp_sub: 'Certified local community guides. Direct booking with no middlemen.',
         pkg_book_btn: 'Book this package',
         dual1_badge: 'Nature & Biodiversity',
@@ -1214,34 +1225,34 @@
         dual1_btn: 'Book Jungle Hike',
         dual2_badge: 'Adventure & Adrenaline',
         dual2_title: '250 m Zipline, Canoe & Cenote',
-        dual2_desc: 'Cross the lagoon by zipline and canoe, experience the Mayan ceremony and rappel 12 m into the cenote.',
+        dual2_desc: 'Cross the lagoon by zipline and canoe, experience the Mayan ceremony and swim in the cenote.',
         dual2_btn: 'Book Full Adventure',
         before_eyebrow: 'Useful info',
         before_title: 'Before you go',
         before1_title: 'Opening Hours',
-        before1_desc: 'Open daily from <strong>8:00 AM to 5:00 PM</strong> (Quintana Roo local time, CST).',
+        before1_desc: 'Open daily from <strong>7:00 AM to 5:00 PM</strong> (local time).',
         before2_title: 'What to bring',
         before2_desc: 'Comfortable clothes, closed shoes, swimsuit, towel and <strong>biodegradable</strong> repellent.',
         before3_title: 'Flexible payments',
         before3_desc: 'We accept cash in Mexican pesos (MXN) and same-day bookings subject to availability.',
-        before4_title: 'Digital Ticket',
-        before4_desc: 'When booking you receive your confirmation via WhatsApp to show directly at the entrance.',
+        before4_title: 'WhatsApp Booking',
+        before4_desc: 'Choose either of our 2 numbers and confirm directly with José Guadalupe.',
         tt_eyebrow: 'Official TikTok',
         tt_follow: 'Follow us on',
         tt_sub: 'Daily spider monkey sightings, zipline jumps and cenote tours.',
         tt_btn: 'View TikTok profile',
         yt_eyebrow: 'Official YouTube',
         yt_title: 'Our Latest Video',
-        yt_sub: 'See the real Punta Laguna experience on our YouTube channel.',
+        yt_sub: 'See the real Punta Laguna Yucatán experience on our YouTube channel.',
         yt_btn: 'Watch on YouTube',
         yt_play_hint: 'Click to play video',
         yt_fallback: 'Or open it directly on YouTube ↗',
         gal_eyebrow: 'Real Photos',
-        gal_title: 'Punta Laguna Gallery',
+        gal_title: 'Punta Laguna Yucatán Gallery',
         gal_show: 'Show gallery',
         gal_hide: 'Hide gallery',
         loc_eyebrow: 'Location',
-        loc_title: 'How to get to Punta Laguna?',
+        loc_title: 'How to get to Punta Laguna Yucatán?',
         loc_sub: 'Located on the Nuevo Xcan – Cobá road, in the heart of the Mayan jungle between Yucatán and Quintana Roo.',
         loc_from_coba: 'From Cobá',
         loc_from_tulum: 'From Tulum',
@@ -1251,34 +1262,209 @@
         faq_eyebrow: 'Common questions',
         faq_title: 'Frequently Asked Questions',
         bk_title: 'Book your visit',
-        bk_sub: 'Saved instantly and opens your confirmation on WhatsApp.',
+        bk_sub: 'Send your booking directly to José Guadalupe on WhatsApp.',
         bk_name_label: 'Full name',
         bk_phone_label: 'Phone / WhatsApp',
         bk_guests_label: 'Guests',
         bk_date_label: 'Date',
         bk_pkg_label: 'Package',
-        bk_submit: 'Confirm & send via WhatsApp'
+        bk_wa_choice_label: 'Booking WhatsApp (José Guadalupe)',
+        bk_submit: 'Send via WhatsApp'
+      },
+      fr: {
+        nav_home: 'Accueil', nav_exp: 'Expériences', nav_before: 'Avant de venir',
+        nav_gallery: 'Galerie', nav_location: 'Comment venir', nav_faq: 'FAQ',
+        btn_book_now: 'Réserver',
+        hero_title: 'Vivez la Jungle Maya avec les Singes Araignées',
+        hero_subtitle: 'Randonnée avec guide local, cérémonie maya de purification, canoë, tyrolienne de 250 m sur la lagune, cénote pour nager et tour nocturne au Yucatán.',
+        hero_cta_book: 'Réserver mon expérience',
+        hero_cta_exp: 'Voir les expériences',
+        hero_cta_wa: 'WhatsApp Direct',
+        stat_zip: 'Tyrolienne sur la lagune', stat_rappel: 'Descente en rappel',
+        stat_cenote: 'Diamètre du cénote', stat_rating: '84 avis Google',
+        exp_eyebrow: 'Nos Forfaits Officiels', exp_title: 'Choisissez votre aventure à Punta Laguna Yucatán',
+        exp_sub: 'Guides locaux communautaires certifiés. Réservation directe sans intermédiaire.',
+        pkg_book_btn: 'Réserver ce forfait',
+        dual1_badge: 'Nature & Biodiversité',
+        dual1_title: 'Sanctuaire des Singes Araignées et Hurleurs',
+        dual1_desc: 'Observation respectueuse de la faune sauvage dans la jungle maya avec des guides locaux.',
+        dual1_btn: 'Réserver la randonnée',
+        dual2_badge: 'Aventure & Adrénaline',
+        dual2_title: 'Tyrolienne 250 m, Canoë & Cénote',
+        dual2_desc: 'Traversez la lagune en tyrolienne et canoë, vivez la cérémonie maya et nagez dans le cénote.',
+        dual2_btn: 'Réserver l\'aventure complète',
+        before_eyebrow: 'Infos pratiques',
+        before_title: 'Avant votre visite',
+        before1_title: 'Horaires d\'ouverture',
+        before1_desc: 'Ouvert tous les jours de <strong>7h00 à 17h00</strong> (heure locale).',
+        before2_title: 'Quoi apporter',
+        before2_desc: 'Vêtements confortables, chaussures fermées, maillot de bain, serviette et répulsif <strong>biodégradable</strong>.',
+        before3_title: 'Paiements flexibles',
+        before3_desc: 'Espèces en pesos mexicains (MXN) acceptées.',
+        before4_title: 'Réservation WhatsApp',
+        before4_desc: 'Choisissez l\'un de nos 2 numéros et confirmez directement avec José Guadalupe.',
+        tt_eyebrow: 'TikTok Officiel',
+        tt_follow: 'Suivez-nous sur',
+        tt_sub: 'Observations quotidiennes de singes araignées, tyrolienne et cénote.',
+        tt_btn: 'Voir le profil TikTok',
+        yt_eyebrow: 'YouTube Officiel',
+        yt_title: 'Notre Dernière Vidéo',
+        yt_sub: 'Découvrez l\'expérience réelle à Punta Laguna Yucatán sur notre chaîne YouTube.',
+        yt_btn: 'Voir sur YouTube',
+        yt_play_hint: 'Cliquez pour lire la vidéo',
+        yt_fallback: 'Ou ouvrez sur YouTube ↗',
+        gal_eyebrow: 'Photos Réelles',
+        gal_title: 'Galerie de Punta Laguna Yucatán',
+        gal_show: 'Afficher la galerie',
+        gal_hide: 'Masquer la galerie',
+        loc_eyebrow: 'Localisation',
+        loc_title: 'Comment venir à Punta Laguna Yucatán ?',
+        loc_sub: 'Situé sur la route Nuevo Xcan – Cobá, au cœur de la jungle maya.',
+        loc_from_coba: 'Depuis Cobá',
+        loc_from_tulum: 'Depuis Tulum',
+        loc_from_valladolid: 'Depuis Valladolid',
+        loc_from_playa: 'Depuis Playa del Carmen',
+        loc_btn: 'Ouvrir dans Google Maps',
+        faq_eyebrow: 'Questions fréquentes',
+        faq_title: 'Questions Fréquentes',
+        bk_title: 'Réservez votre visite',
+        bk_sub: 'Envoyez votre réservation directement sur le WhatsApp de José Guadalupe.',
+        bk_name_label: 'Nom complet',
+        bk_phone_label: 'Téléphone / WhatsApp',
+        bk_guests_label: 'Personnes',
+        bk_date_label: 'Date',
+        bk_pkg_label: 'Forfait',
+        bk_wa_choice_label: 'WhatsApp de réservation (José Guadalupe)',
+        bk_submit: 'Envoyer par WhatsApp'
+      },
+      de: {
+        nav_home: 'Startseite', nav_exp: 'Erlebnisse', nav_before: 'Vor dem Besuch',
+        nav_gallery: 'Galerie', nav_location: 'Anfahrt', nav_faq: 'FAQ',
+        btn_book_now: 'Jetzt buchen',
+        hero_title: 'Erleben Sie den Maya-Dschungel mit wilden Klammeraffen',
+        hero_subtitle: 'Geführte Dschungelwanderung, Maya-Reinigungszeremonie, Kanu, 250 m Zipline über die Lagune, Cenote zum Schwimmen und Nachttour in Yucatán.',
+        hero_cta_book: 'Erlebnis buchen',
+        hero_cta_exp: 'Erlebnisse ansehen',
+        hero_cta_wa: 'WhatsApp Direkt',
+        stat_zip: 'Zipline über die Lagune', stat_rappel: 'Cenote-Abseilen',
+        stat_cenote: 'Durchmesser der Cenote', stat_rating: '84 Google-Bewertungen',
+        exp_eyebrow: 'Unsere offiziellen Pakete', exp_title: 'Wählen Sie Ihr Abenteuer in Punta Laguna Yucatán',
+        exp_sub: 'Zertifizierte lokale Guides. Direkte Buchung ohne Zwischenhändler.',
+        pkg_book_btn: 'Dieses Paket buchen',
+        dual1_badge: 'Natur & Biodiversität',
+        dual1_title: 'Schutzgebiet für Klammer- und Brüllaffen',
+        dual1_desc: 'Respektvolle Tierbeobachtung im Maya-Dschungel mit lokalen Guides.',
+        dual1_btn: 'Wanderung buchen',
+        dual2_badge: 'Abenteuer & Adrenalin',
+        dual2_title: '250 m Zipline, Kanu & Cenote',
+        dual2_desc: 'Überqueren Sie die Lagune per Zipline und Kanu, erleben Sie die Maya-Zeremonie und schwimmen Sie in der Cenote.',
+        dual2_btn: 'Komplettpaket buchen',
+        before_eyebrow: 'Nützliche Infos',
+        before_title: 'Vor Ihrem Besuch',
+        before1_title: 'Öffnungszeiten',
+        before1_desc: 'Täglich geöffnet von <strong>7:00 bis 17:00 Uhr</strong> (Ortszeit).',
+        before2_title: 'Was mitbringen',
+        before2_desc: 'Bequeme Kleidung, geschlossene Schuhe, Badesachen, Handtuch und <strong>biologisch abbaubares</strong> Mückenspray.',
+        before3_title: 'Flexible Zahlung',
+        before3_desc: 'Barzahlung in mexikanischen Pesos (MXN).',
+        before4_title: 'WhatsApp-Buchung',
+        before4_desc: 'Wählen Sie eine unserer 2 Nummern und bestätigen Sie direkt mit José Guadalupe.',
+        tt_eyebrow: 'Offizielles TikTok',
+        tt_follow: 'Folgen Sie uns auf',
+        tt_sub: 'Tägliche Affensichtungen, Zipline und Cenote.',
+        tt_btn: 'TikTok-Profil ansehen',
+        yt_eyebrow: 'Offizielles YouTube',
+        yt_title: 'Unser Neuestes Video',
+        yt_sub: 'Erleben Sie Punta Laguna Yucatán auf unserem YouTube-Kanal.',
+        yt_btn: 'Auf YouTube ansehen',
+        yt_play_hint: 'Zum Abspielen klicken',
+        yt_fallback: 'Oder direkt auf YouTube öffnen ↗',
+        gal_eyebrow: 'Echte Fotos',
+        gal_title: 'Galerie von Punta Laguna Yucatán',
+        gal_show: 'Galerie anzeigen',
+        gal_hide: 'Galerie ausblenden',
+        loc_eyebrow: 'Standort',
+        loc_title: 'Wie kommt man nach Punta Laguna Yucatán?',
+        loc_sub: 'An der Straße Nuevo Xcan – Cobá, im Herzen des Maya-Dschungels.',
+        loc_from_coba: 'Von Cobá',
+        loc_from_tulum: 'Von Tulum',
+        loc_from_valladolid: 'Von Valladolid',
+        loc_from_playa: 'Von Playa del Carmen',
+        loc_btn: 'In Google Maps öffnen',
+        faq_eyebrow: 'Häufige Fragen',
+        faq_title: 'Häufig gestellte Fragen',
+        bk_title: 'Besuch buchen',
+        bk_sub: 'Senden Sie Ihre Buchung direkt per WhatsApp an José Guadalupe.',
+        bk_name_label: 'Vollständiger Name',
+        bk_phone_label: 'Telefon / WhatsApp',
+        bk_guests_label: 'Personen',
+        bk_date_label: 'Datum',
+        bk_pkg_label: 'Paket',
+        bk_wa_choice_label: 'Buchungs-WhatsApp (José Guadalupe)',
+        bk_submit: 'Per WhatsApp senden'
       }
     };
 
-    const packagesDataEn = {
-      pkg1: {
-        name: 'Package 1 · Monkey Walk',
-        duration: '1 hour',
-        badge: 'Ideal for families',
-        desc: 'Guided walk in the Mayan jungle to observe spider monkeys and howler monkeys in their natural habitat with a certified local guide.'
+    const packagesDataByLang = {
+      en: {
+        pkg1: {
+          name: 'Package 1 · Jungle Monkey Walk',
+          duration: '1 hour',
+          badge: 'Ideal for families',
+          desc: 'Jungle walk to see monkeys. A local guide is required to enter (not included). Tour duration: 1 hour.'
+        },
+        pkg2: {
+          name: 'Package 2 · Full Package',
+          duration: '2.5 hours',
+          badge: '★ Most Popular',
+          desc: 'Includes monkey walk, Mayan purification ceremony, canoe, zipline, cenote for swimming and guide included. Tour duration: 2.5 hours.'
+        },
+        pkg3: {
+          name: 'Package 3 · Night Tour',
+          duration: '1.5 hours',
+          badge: 'Unique experience',
+          desc: 'Guided expedition at dusk to spot crocodiles, snakes, geckos, whip spiders and nocturnal wildlife in the Mayan jungle.'
+        }
       },
-      pkg2: {
-        name: 'Package 2 · Full Adventure',
-        duration: '2.5 hours',
-        badge: '★ Most Popular',
-        desc: 'Monkey walk, Mayan purification ceremony, canoe ride across the lagoon, 250 m zipline and cenote with 12 m rappel.'
+      fr: {
+        pkg1: {
+          name: 'Forfait 1 · Randonnée pour voir les singes',
+          duration: '1 heure',
+          badge: 'Idéal en famille',
+          desc: 'Marche dans la jungle pour observer les singes. Un guide local est obligatoire (non inclus). Durée : 1 heure.'
+        },
+        pkg2: {
+          name: 'Forfait 2 · Forfait Complet',
+          duration: '2h30',
+          badge: '★ Plus Populaire',
+          desc: 'Comprend : randonnée singes, cérémonie maya de purification, canoë, tyrolienne, cénote pour nager et guide inclus. Durée : 2h30.'
+        },
+        pkg3: {
+          name: 'Forfait 3 · Tour Nocturne',
+          duration: '1h30',
+          badge: 'Expérience unique',
+          desc: 'Expédition guidée au crépuscule pour découvrir crocodiles, serpents, geckos et faune nocturne.'
+        }
       },
-      pkg3: {
-        name: 'Package 3 · Night Tour',
-        duration: '1.5 hours',
-        badge: 'Unique experience',
-        desc: 'Guided expedition at dusk to spot crocodiles, snakes, geckos, whip spiders and nocturnal wildlife in the Mayan jungle.'
+      de: {
+        pkg1: {
+          name: 'Paket 1 · Dschungelwanderung zu den Affen',
+          duration: '1 Stunde',
+          badge: 'Ideal für Familien',
+          desc: 'Wanderung im Dschungel, um Affen zu sehen. Ein lokaler Guide ist erforderlich (nicht inbegriffen). Dauer: 1 Stunde.'
+        },
+        pkg2: {
+          name: 'Paket 2 · Komplettpaket',
+          duration: '2,5 Stunden',
+          badge: '★ Am beliebtesten',
+          desc: 'Inklusive Affenwanderung, Maya-Reinigungszeremonie, Kanu, Zipline, Cenote zum Schwimmen und Guide inklusive. Dauer: 2,5 Stunden.'
+        },
+        pkg3: {
+          name: 'Paket 3 · Nachttour',
+          duration: '1,5 Stunden',
+          badge: 'Einzigartiges Erlebnis',
+          desc: 'Geführte Expedition in der Dämmerung, um Krokodile, Schlangen, Geckos und nachtaktive Tiere zu entdecken.'
+        }
       }
     };
 
@@ -1299,7 +1485,9 @@
     };
 
     function applyLanguage() {
-      const dict = i18n[currentLang];
+      const dict = i18n[currentLang] || i18n.es;
+      const selectEl = document.getElementById('lang-select');
+      if (selectEl) selectEl.value = currentLang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
@@ -1318,10 +1506,11 @@
       renderSections();
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
+    function setLanguage(lang) {
+      currentLang = ['es', 'en', 'fr', 'de'].includes(lang) ? lang : 'es';
       applyLanguage();
-      showToast(currentLang === 'es' ? 'Idioma: Español' : 'Language: English');
+      const labels = { es: 'Idioma: Español', en: 'Language: English', fr: 'Langue : Français', de: 'Sprache: Deutsch' };
+      showToast(labels[currentLang]);
     }
 
     const DEFAULT_USER_LOGO = 'logo.jpeg';
@@ -1392,12 +1581,12 @@
       if (grid) {
         grid.innerHTML = packagesData.map((pkg, pIdx) => {
           const imgs = pkg.imgs && pkg.imgs.length ? pkg.imgs : [pkg.img];
-          const tr = currentLang === 'en' ? packagesDataEn[pkg.id] : null;
+          const tr = packagesDataByLang[currentLang]?.[pkg.id] || null;
           const pName = tr ? tr.name : pkg.name;
           const pDuration = tr ? tr.duration : pkg.duration;
           const pBadge = tr ? tr.badge : pkg.badge;
           const pDesc = tr ? tr.desc : pkg.desc;
-          const pBtn = i18n[currentLang].pkg_book_btn;
+          const pBtn = (i18n[currentLang] || i18n.es).pkg_book_btn;
           return `
           <div class="${pkg.featured ? 'featured-glow shadow-2xl' : 'rounded-3xl border border-emerald-900/10 shadow-lg'} tilt-card reveal flex flex-col">
             <div class="bg-white rounded-[21px] overflow-hidden flex flex-col h-full">
@@ -1441,7 +1630,7 @@
       }
       if (select) {
         select.innerHTML = packagesData.map(pkg => {
-          const tr = currentLang === 'en' ? packagesDataEn[pkg.id] : null;
+          const tr = packagesDataByLang[currentLang]?.[pkg.id] || null;
           return `<option value="${pkg.id}">${tr ? tr.name : pkg.name} (${tr ? tr.duration : pkg.duration})</option>`;
         }).join('');
       }
@@ -1555,7 +1744,7 @@
 
     function submitBooking(e) {
       e.preventDefault();
-      const s = getSettings();
+      const targetWa = document.getElementById('bk-wa-target')?.value || '529851142212';
       const name = document.getElementById('bk-name').value.trim();
       const phone = document.getElementById('bk-phone').value.trim();
       const guests = Number(document.getElementById('bk-guests').value) || 1;
@@ -1569,11 +1758,11 @@
       localStorage.setItem('pl_reservations', JSON.stringify(list));
 
       const msg = encodeURIComponent(
-        `¡Hola! Quiero confirmar mi reserva en Punta Laguna:\n• Nombre: ${name}\n• Teléfono: ${phone}\n• Paquete: ${pkgName}\n• Fecha: ${date}\n• Personas: ${guests}`
+        `¡Hola José Guadalupe! Quiero reservar en Punta Laguna Yucatán:\n• Nombre: ${name}\n• Teléfono: ${phone}\n• Paquete: ${pkgName}\n• Fecha: ${date}\n• Personas: ${guests}`
       );
       closeBookingModal();
-      showToast('¡Reserva registrada! Abriendo WhatsApp...');
-      window.open(`https://wa.me/${s.wa}?text=${msg}`, '_blank', 'noopener');
+      showToast('Abriendo WhatsApp...');
+      window.open(`https://wa.me/${targetWa}?text=${msg}`, '_blank', 'noopener');
     }
 
     function openLightbox(src, caption) {
